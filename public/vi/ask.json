@@ -25,7 +25,7 @@
     },
     {
       "id": "prices",
-      "answer": "Lớp kèm riêng 1-1 là $80 một giờ, hoặc 5 buổi $375 và 10 buổi $700. Buổi kèm riêng 30 phút là $45. Lớp học đôi là $110 một giờ cho hai người, tức mỗi người $55. Buổi đánh tập là $45 một giờ. Lớp nhóm cho người lớn tính giá theo nhóm, nên càng đông người thì chi phí mỗi người càng thấp.",
+      "answer": "Lớp kèm riêng 1-1 là $80 một giờ, hoặc 5 buổi $375 và 10 buổi $700. Buổi kèm riêng 30 phút là $45. Lớp học đôi là $110 một giờ cho hai người, tức mỗi người $55, hoặc $70 cho 30 phút. Buổi đánh tập là $45 một giờ. Lớp nhóm cho người lớn tính giá theo nhóm, nên càng đông người thì chi phí mỗi người càng thấp.",
       "actions": [
         {
           "type": "book",
@@ -86,7 +86,7 @@
     },
     {
       "id": "semi",
-      "answer": "Lớp học đôi dành cho hai người có trình độ tương đương trên một sân, chia nhau thời gian và chi phí: $110 một giờ, mỗi người $55. Cùng nội dung kỹ thuật đánh bóng và giao bóng như học riêng, thêm các pha đánh qua lại và tính điểm thật giữa hai người, và vị trí đánh đôi nếu đó là điều bạn đang tập. Mỗi người vẫn được nhận xét riêng. Hãy tự rủ bạn tập, hoặc nhờ tôi ghép cặp cho bạn.",
+      "answer": "Lớp học đôi dành cho hai người có trình độ tương đương trên một sân, chia nhau thời gian và chi phí: $110 một giờ, mỗi người $55. Bạn cũng có thể đặt 30 phút với giá $70. Cùng nội dung kỹ thuật đánh bóng và giao bóng như học riêng, thêm các pha đánh qua lại và tính điểm thật giữa hai người, và vị trí đánh đôi nếu đó là điều bạn đang tập. Mỗi người vẫn được nhận xét riêng. Hãy tự rủ bạn tập, hoặc nhờ tôi ghép cặp cho bạn.",
       "actions": [
         {
           "type": "book",
@@ -254,7 +254,7 @@
     },
     {
       "id": "length",
-      "answer": "Buổi kèm riêng dài 60 phút, hoặc 30 phút nếu bạn muốn ngắn hơn ($45). Lớp học đôi dài 60 phút, còn buổi đánh tập từ 60 phút trở lên.",
+      "answer": "Buổi kèm riêng dài 60 phút, hoặc 30 phút nếu bạn muốn ngắn hơn ($45). Lớp học đôi dài 60 phút, hoặc 30 phút ($70), còn buổi đánh tập từ 60 phút trở lên.",
       "actions": [
         {
           "type": "book",

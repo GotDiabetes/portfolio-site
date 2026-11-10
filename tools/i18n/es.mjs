@@ -100,6 +100,9 @@ export default {
     [`>/30 minutes<`, `>/30 minutos<`],
     [`>One-on-one, focused on one part of your game.<`, `>Uno a uno, centrada en una parte de tu juego.<`],
     [`>30-minute lessons are $45.<`, `>Las clases de 30 minutos cuestan $45.<`],
+    [`<span>/30 minutes for two &mdash; $35 each</span>`, `<span>/30 minutos para dos &mdash; $35 cada uno</span>`],
+    [`>For two players, focused on one part of your game.<`, `>Para dos jugadores, centrada en una parte de su juego.<`],
+    [`>30-minute lessons are $70.<`, `>Las clases de 30 minutos cuestan $70.<`],
     [`>Book 30 minutes<`, `>Reservar 30 minutos<`],
     [`>30 minutes, $45<`, `>30 minutos, $45<`],
     [`Show all the questions`, `Ver todas las preguntas`],
@@ -531,8 +534,8 @@ export default {
         next: ["¿Cómo reservo?", "¿Cuál es tu correo?"],
       },
       prices: {
-        src: "wdpfol",
-        answer: "Las clases particulares cuestan $80 la hora, o 5 por $375 y 10 por $700. Una clase particular de 30 minutos cuesta $45. La semiprivada cuesta $110 la hora para dos jugadores, o sea $55 cada uno. Una sesión de peloteo cuesta $45 la hora. Las clínicas para adultos tienen precio por grupo, así que el costo por jugador baja cuantos más sean.",
+        src: "1982yug",
+        answer: "Las clases particulares cuestan $80 la hora, o 5 por $375 y 10 por $700. Una clase particular de 30 minutos cuesta $45. La semiprivada cuesta $110 la hora para dos jugadores, o sea $55 cada uno, o $70 por 30 minutos. Una sesión de peloteo cuesta $45 la hora. Las clínicas para adultos tienen precio por grupo, así que el costo por jugador baja cuantos más sean.",
         next: ["¿Qué clase me conviene?", "¿Se paga por adelantado?", "¿Cómo reservo?"],
       },
       packages: {
@@ -551,8 +554,8 @@ export default {
         next: ["¿Cómo es la primera clase?", "¿Hay paquetes?", "¿Cómo reservo?"],
       },
       semi: {
-        src: "18wkjcx",
-        answer: "La semiprivada es para dos jugadores de nivel parecido en una cancha, que comparten la hora y el costo: $110 la hora, $55 cada uno. El mismo trabajo de golpes y saque que en una particular, más peloteos y puntos reales entre ustedes, y colocación de dobles si es para lo que entrenan. Cada jugador recibe correcciones individuales. Trae a tu compañero o pídeme que te busque uno.",
+        src: "f6cg48",
+        answer: "La semiprivada es para dos jugadores de nivel parecido en una cancha, que comparten la hora y el costo: $110 la hora, $55 cada uno. También pueden reservar 30 minutos por $70. El mismo trabajo de golpes y saque que en una particular, más peloteos y puntos reales entre ustedes, y colocación de dobles si es para lo que entrenan. Cada jugador recibe correcciones individuales. Trae a tu compañero o pídeme que te busque uno.",
         next: ["¿Me puedes buscar un compañero?", "¿Cuánto cuesta una clase particular?", "¿Cómo reservo?"],
       },
       hitting: {
@@ -619,8 +622,8 @@ export default {
         next: ["¿Necesito mi propia raqueta?", "¿Cuánto dura una clase?", "¿Cómo reservo?"],
       },
       length: {
-        src: "faepfx",
-        answer: "Las clases particulares duran 60 minutos, o 30 minutos si prefieres algo más corto ($45). Las semiprivadas duran 60 minutos, y las sesiones de peloteo, 60 minutos o más.",
+        src: "c9gl3y",
+        answer: "Las clases particulares duran 60 minutos, o 30 minutos si prefieres algo más corto ($45). Las semiprivadas duran 60 minutos, o 30 minutos por $70, y las sesiones de peloteo, 60 minutos o más.",
         next: ["¿Cuánto cuestan las clases?", "¿Cuándo tienes disponibilidad?", "¿Cómo reservo?"],
       },
       experience: {

@@ -93,6 +93,9 @@ export default {
     [`>/30 minutes<`, `>/30 phút<`],
     [`>One-on-one, focused on one part of your game.<`, `>Kèm riêng 1-1, tập trung vào một phần trong lối chơi của bạn.<`],
     [`>30-minute lessons are $45.<`, `>Buổi 30 phút giá $45.<`],
+    [`<span>/30 minutes for two &mdash; $35 each</span>`, `<span>/30 phút cho hai người &mdash; mỗi người $35</span>`],
+    [`>For two players, focused on one part of your game.<`, `>Dành cho hai người, tập trung vào một phần trong lối chơi của bạn.<`],
+    [`>30-minute lessons are $70.<`, `>Buổi 30 phút giá $70.<`],
     [`>Book 30 minutes<`, `>Đặt 30 phút<`],
     [`>30 minutes, $45<`, `>30 phút, $45<`],
     [`Show all the questions`, `Xem tất cả câu hỏi`],
@@ -523,8 +526,8 @@ export default {
         next: ["Đặt lịch thế nào?", "Email của bạn là gì?"],
       },
       prices: {
-        src: "wdpfol",
-        answer: "Lớp kèm riêng 1-1 là $80 một giờ, hoặc 5 buổi $375 và 10 buổi $700. Buổi kèm riêng 30 phút là $45. Lớp học đôi là $110 một giờ cho hai người, tức mỗi người $55. Buổi đánh tập là $45 một giờ. Lớp nhóm cho người lớn tính giá theo nhóm, nên càng đông người thì chi phí mỗi người càng thấp.",
+        src: "1982yug",
+        answer: "Lớp kèm riêng 1-1 là $80 một giờ, hoặc 5 buổi $375 và 10 buổi $700. Buổi kèm riêng 30 phút là $45. Lớp học đôi là $110 một giờ cho hai người, tức mỗi người $55, hoặc $70 cho 30 phút. Buổi đánh tập là $45 một giờ. Lớp nhóm cho người lớn tính giá theo nhóm, nên càng đông người thì chi phí mỗi người càng thấp.",
         next: ["Lớp nào hợp với tôi?", "Có phải trả tiền trước không?", "Đặt lịch thế nào?"],
       },
       packages: {
@@ -543,8 +546,8 @@ export default {
         next: ["Buổi học đầu tiên thế nào?", "Có gói học không?", "Đặt lịch thế nào?"],
       },
       semi: {
-        src: "18wkjcx",
-        answer: "Lớp học đôi dành cho hai người có trình độ tương đương trên một sân, chia nhau thời gian và chi phí: $110 một giờ, mỗi người $55. Cùng nội dung kỹ thuật đánh bóng và giao bóng như học riêng, thêm các pha đánh qua lại và tính điểm thật giữa hai người, và vị trí đánh đôi nếu đó là điều bạn đang tập. Mỗi người vẫn được nhận xét riêng. Hãy tự rủ bạn tập, hoặc nhờ tôi ghép cặp cho bạn.",
+        src: "f6cg48",
+        answer: "Lớp học đôi dành cho hai người có trình độ tương đương trên một sân, chia nhau thời gian và chi phí: $110 một giờ, mỗi người $55. Bạn cũng có thể đặt 30 phút với giá $70. Cùng nội dung kỹ thuật đánh bóng và giao bóng như học riêng, thêm các pha đánh qua lại và tính điểm thật giữa hai người, và vị trí đánh đôi nếu đó là điều bạn đang tập. Mỗi người vẫn được nhận xét riêng. Hãy tự rủ bạn tập, hoặc nhờ tôi ghép cặp cho bạn.",
         next: ["Bạn có thể tìm bạn tập cho tôi không?", "Học riêng 1-1 giá bao nhiêu?", "Đặt lịch thế nào?"],
       },
       hitting: {
@@ -611,8 +614,8 @@ export default {
         next: ["Tôi có cần vợt riêng không?", "Một buổi học bao lâu?", "Đặt lịch thế nào?"],
       },
       length: {
-        src: "faepfx",
-        answer: "Buổi kèm riêng dài 60 phút, hoặc 30 phút nếu bạn muốn ngắn hơn ($45). Lớp học đôi dài 60 phút, còn buổi đánh tập từ 60 phút trở lên.",
+        src: "c9gl3y",
+        answer: "Buổi kèm riêng dài 60 phút, hoặc 30 phút nếu bạn muốn ngắn hơn ($45). Lớp học đôi dài 60 phút, hoặc 30 phút ($70), còn buổi đánh tập từ 60 phút trở lên.",
         next: ["Học phí bao nhiêu?", "Khi nào bạn rảnh?", "Đặt lịch thế nào?"],
       },
       experience: {

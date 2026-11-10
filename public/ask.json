@@ -70,7 +70,7 @@
     {
       "id": "prices",
       "covers": "How much lessons or sessions cost, rates, pricing, fees, or comparing prices.",
-      "answer": "Private lessons are $80 an hour, or 5 for $375 and 10 for $700. A 30-minute private lesson is $45. Semi-private is $110 an hour for two players, so $55 each. A hitting partner session is $45 an hour. Adult clinics are priced per group, so the cost per player falls the more of you there are.",
+      "answer": "Private lessons are $80 an hour, or 5 for $375 and 10 for $700. A 30-minute private lesson is $45. Semi-private is $110 an hour for two players, so $55 each, or $70 for 30 minutes. A hitting partner session is $45 an hour. Adult clinics are priced per group, so the cost per player falls the more of you there are.",
       "actions": [
         {
           "type": "book",
@@ -135,7 +135,7 @@
     {
       "id": "semi",
       "covers": "Semi-private lessons: two players sharing a lesson, bringing a friend, sibling or partner, doubles lessons for two, or being matched with a partner.",
-      "answer": "Semi-private is two players of a similar level on one court, sharing the hour and the cost: $110 for the hour, $55 each. Same stroke and serve work as a private, plus live rallies and points against each other, and doubles positioning if that's what you're training for. Each player still gets individual feedback. Bring your own partner, or ask me to match you with one.",
+      "answer": "Semi-private is two players of a similar level on one court, sharing the hour and the cost: $110 for the hour, $55 each. You can also book 30 minutes for $70. Same stroke and serve work as a private, plus live rallies and points against each other, and doubles positioning if that's what you're training for. Each player still gets individual feedback. Bring your own partner, or ask me to match you with one.",
       "actions": [
         {
           "type": "book",
@@ -316,7 +316,7 @@
     {
       "id": "length",
       "covers": "How long lessons or sessions last, including shorter 30-minute lessons or booking half an hour.",
-      "answer": "Private lessons are 60 minutes, or 30 minutes if you'd like a shorter one ($45). Semi-private lessons are 60 minutes, and hitting sessions run 60 minutes or longer.",
+      "answer": "Private lessons are 60 minutes, or 30 minutes if you'd like a shorter one ($45). Semi-private lessons are 60 minutes, or 30 minutes for $70, and hitting sessions run 60 minutes or longer.",
       "next": [
         "How much are lessons?",
         "When are you free?",

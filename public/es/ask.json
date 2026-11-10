@@ -25,7 +25,7 @@
     },
     {
       "id": "prices",
-      "answer": "Las clases particulares cuestan $80 la hora, o 5 por $375 y 10 por $700. Una clase particular de 30 minutos cuesta $45. La semiprivada cuesta $110 la hora para dos jugadores, o sea $55 cada uno. Una sesión de peloteo cuesta $45 la hora. Las clínicas para adultos tienen precio por grupo, así que el costo por jugador baja cuantos más sean.",
+      "answer": "Las clases particulares cuestan $80 la hora, o 5 por $375 y 10 por $700. Una clase particular de 30 minutos cuesta $45. La semiprivada cuesta $110 la hora para dos jugadores, o sea $55 cada uno, o $70 por 30 minutos. Una sesión de peloteo cuesta $45 la hora. Las clínicas para adultos tienen precio por grupo, así que el costo por jugador baja cuantos más sean.",
       "actions": [
         {
           "type": "book",
@@ -86,7 +86,7 @@
     },
     {
       "id": "semi",
-      "answer": "La semiprivada es para dos jugadores de nivel parecido en una cancha, que comparten la hora y el costo: $110 la hora, $55 cada uno. El mismo trabajo de golpes y saque que en una particular, más peloteos y puntos reales entre ustedes, y colocación de dobles si es para lo que entrenan. Cada jugador recibe correcciones individuales. Trae a tu compañero o pídeme que te busque uno.",
+      "answer": "La semiprivada es para dos jugadores de nivel parecido en una cancha, que comparten la hora y el costo: $110 la hora, $55 cada uno. También pueden reservar 30 minutos por $70. El mismo trabajo de golpes y saque que en una particular, más peloteos y puntos reales entre ustedes, y colocación de dobles si es para lo que entrenan. Cada jugador recibe correcciones individuales. Trae a tu compañero o pídeme que te busque uno.",
       "actions": [
         {
           "type": "book",
@@ -254,7 +254,7 @@
     },
     {
       "id": "length",
-      "answer": "Las clases particulares duran 60 minutos, o 30 minutos si prefieres algo más corto ($45). Las semiprivadas duran 60 minutos, y las sesiones de peloteo, 60 minutos o más.",
+      "answer": "Las clases particulares duran 60 minutos, o 30 minutos si prefieres algo más corto ($45). Las semiprivadas duran 60 minutos, o 30 minutos por $70, y las sesiones de peloteo, 60 minutos o más.",
       "actions": [
         {
           "type": "book",
