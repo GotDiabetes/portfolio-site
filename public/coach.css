@@ -3,7 +3,7 @@
    greys and form fields as the clinic and gift popups (the form carries
    .clinic-form), laid out as a page. Black band, white page, soft band.
 
-   The ball's yellow means one thing here: the 10%. It is the headline's full
+   The ball's yellow means one thing here: the 20%. It is the headline's full
    stop and the end of the split bar, and appears nowhere else.
    ========================================================================== */
 
@@ -94,10 +94,10 @@
 .coach-form .rate-box input { padding-inline-start: 1.6rem; font-variant-numeric: tabular-nums; }
 .rate-keep { font-size: .875rem; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
-/* 90 to 10, always: the bar never moves, only the words under it do. */
+/* 80 to 20, always: the bar never moves, only the words under it do. */
 .split { display: grid; gap: .7rem; padding-top: .35rem; }
 .split-bar { display: flex; gap: 2px; height: .75rem; }
-.split-bar i { flex: 9; background: var(--text); border-radius: 2px 0 0 2px; }
+.split-bar i { flex: 4; background: var(--text); border-radius: 2px 0 0 2px; }
 .split-bar b { flex: 1; background: #d9ef3f; border-radius: 0 2px 2px 0; }
 .split-words {
   margin: 0; font-size: clamp(1.25rem, 2.6vw, 1.6rem); font-weight: 600; line-height: 1.25;

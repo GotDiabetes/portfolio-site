@@ -35,10 +35,10 @@
 
   /* A rate in whole dollars, or 0 for none. */
   function rate(name) { return parseInt(f[name].value, 10) || 0; }
-  /* 10% of a whole-dollar rate has at most one decimal place. */
+  /* 20% of a whole-dollar rate has at most one decimal place. */
   function money(n) { return "$" + (n % 1 ? n.toFixed(2) : String(n)); }
-  function fee(n) { return Math.round(n * 10) / 100; }
-  function keep(n) { return Math.round(n * 90) / 100; }
+  function fee(n) { return Math.round(n * 20) / 100; }
+  function keep(n) { return Math.round(n * 80) / 100; }
 
   /* ------------------------------------------------- 1. As they type -- */
   function fill(el, text, blank) {
@@ -166,7 +166,7 @@
       "Court: " + courtLine(),
       "Permission: " + (atToscana() ? "Toscana, Isaac's home court" : picked("permission")[0]),
       "",
-      "RATES (per hour, before the 10%)",
+      "RATES (per hour, before the 20%)",
       "Private: $" + main + " (keeps " + money(keep(main)) + ", Lee Tennis Co. " + money(fee(main)) + ")",
     ];
     if (rate("rateSemi")) out.push("Semi-private: $" + rate("rateSemi"));
@@ -176,7 +176,7 @@
     out.push("Certifications: " + (certs().join(", ") || "none given"), "Liability insurance: " + picked("insurance")[0]);
     out.push("", "LISTING (agreed to publish)", "Bio: " + value("bio"), "Usually teaches: " + (value("times") || "not given"), "Booking link: " + (value("booking") || "none yet"));
     if (value("notes")) out.push("", "PRIVATE NOTE", value("notes"));
-    out.push("", "CONFIRMED", "Only gives paid lessons where allowed: yes", "Pays 10% of site-booked lessons each month, by Zelle or cash: yes", "OK to list name, photo, bio, court and rates once agreed: yes");
+    out.push("", "CONFIRMED", "Only gives paid lessons where allowed: yes", "Pays 20% of site-booked lessons each month, by Zelle or cash: yes", "OK to list name, photo, bio, court and rates once agreed: yes");
     return out;
   }
   function base() {
