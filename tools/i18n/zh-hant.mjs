@@ -496,6 +496,19 @@ export default {
 
     // the dark-mode switch
     [`Switch to dark mode`, `切換到深色模式`],
+
+    // December 11: the second coach (#coaches) and the Coaches link in the header
+    [`>Coaches<`, `>教練<`],
+    [`Alexis Sam ready at the net during a doubles match`, `雙打比賽中在網前準備的 Alexis Sam`],
+    [`New coach`, `新教練`],
+    [`Alexis Sam joins me at Toscana`, `Alexis Sam 加入 Toscana，和我一起教球`],
+    [`Alexis played four years of Division I tennis at the University of the Pacific, where she earned WCC Doubles Team of the Week honors, and she has coached for six years.`, `Alexis 在 University of the Pacific 打了四年一級聯賽（Division I）大學網球，曾獲 WCC 每週最佳雙打組合（Doubles Team of the Week），並有六年教學經驗。`],
+    [`Doubles is her favorite, so if you play with a partner, start with her lesson for two. She teaches on the same courts, sets her own rates and has her own calendar.`, `她最喜歡雙打，所以如果你有搭檔，可以先上她的雙人課。她在同一片球場上課，課程價格和預約行事曆都由她自己安排。`],
+    [`>Lesson for two<`, `>雙人課<`],
+    [`>College tennis<`, `>大學網球<`],
+    [`>Division I<`, `>一級聯賽<`],
+    [`See Alexis's lessons`, `查看 Alexis 的課程`],
+    [`>Both coaches<`, `>兩位教練<`],
   ],
 
   ask: {

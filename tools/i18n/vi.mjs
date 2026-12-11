@@ -492,6 +492,19 @@ export default {
 
     // the dark-mode switch
     [`Switch to dark mode`, `Chuyển sang chế độ tối`],
+
+    // December 11: the second coach (#coaches) and the Coaches link in the header
+    [`>Coaches<`, `>HLV<`],
+    [`Alexis Sam ready at the net during a doubles match`, `Alexis Sam sẵn sàng trên lưới trong một trận đánh đôi`],
+    [`New coach`, `Huấn luyện viên mới`],
+    [`Alexis Sam joins me at Toscana`, `Alexis Sam cùng tôi dạy tại Toscana`],
+    [`Alexis played four years of Division I tennis at the University of the Pacific, where she earned WCC Doubles Team of the Week honors, and she has coached for six years.`, `Alexis đã chơi bốn năm tennis Division I tại University of the Pacific, nơi cô được vinh danh WCC Doubles Team of the Week, và đã huấn luyện sáu năm.`],
+    [`Doubles is her favorite, so if you play with a partner, start with her lesson for two. She teaches on the same courts, sets her own rates and has her own calendar.`, `Đánh đôi là sở thích của cô, nên nếu bạn chơi cùng một người bạn, hãy bắt đầu với buổi học cho hai người của cô. Cô dạy trên cùng các sân, tự đặt mức giá và có lịch riêng.`],
+    [`>Lesson for two<`, `>Buổi học cho hai người<`],
+    [`>College tennis<`, `>Tennis đại học<`],
+    [`>Division I<`, `>Hạng Division I<`],
+    [`See Alexis's lessons`, `Xem các buổi học của Alexis`],
+    [`>Both coaches<`, `>Cả hai huấn luyện viên<`],
   ],
 
   ask: {

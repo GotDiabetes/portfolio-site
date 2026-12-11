@@ -76,6 +76,9 @@
   <link rel="stylesheet" href="voucher.css?v=20261030" />
   <link rel="stylesheet" href="stroke.css?v=20261030" />
   <link rel="stylesheet" href="more.css?v=20261023d" />
+  <!-- The second coach's section (#coaches); the same file styles the
+       coaches pages. -->
+  <link rel="stylesheet" href="coaches.css?v=20261211" />
 
   <!-- Arms the fade-ins only when JS can actually run. If tennis.js then
        never arrives, the failsafe in tennis.css (MOTION) fades everything
@@ -207,6 +210,7 @@
         <a class="nav-book" href="https://cal.com/isaac-lee-hlkghj/60-min-private-lesson" data-cal-namespace="lesson" data-cal-link="isaac-lee-hlkghj/60-min-private-lesson" data-cal-config='{"layout":"month_view","theme":"light"}'>Book a lesson</a>
         <a href="#lessons">Lessons</a>
         <a href="#about">About</a>
+        <a href="/coaches/">Coaches</a>
         <a href="#reviews">Reviews</a>
         <a href="#contact">Contact</a>
         <!-- The one link that leaves the page. The arrow is drawn on hover and
@@ -632,6 +636,56 @@
             <li class="creds-item"><img class="creds-logo" src="/portfolio/images/logo-nbtc.png" width="182" height="96" alt="" /><span class="creds-word">Newport Beach Tennis Club · Grip N Rip Pro Staff</span></li>
             <li class="creds-item"><img class="creds-logo" src="/portfolio/images/logo-lifesport.png" width="210" height="96" alt="" /><span class="creds-word">LifeSport Libertyville · Junior Pro</span></li>
           </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================= THE SECOND COACH =========================
+         Alexis Sam, in Isaac's voice, straight after his own About. The
+         hero's layout turned round: the photograph runs off the left edge
+         (coaches.css). Every Book button on this page is still Isaac's;
+         hers are on her own page, which the button here leads to. Only
+         what she agreed to publish is said.
+         ==================================================================== -->
+    <section class="coach-intro" id="coaches">
+      <div class="coach-intro-grid">
+        <figure class="coach-intro-photo fade-img">
+          <picture>
+            <source type="image/webp" srcset="images/alexis-net-600.webp 600w, images/alexis-net.webp 1200w"
+                    sizes="(max-width: 940px) 100vw, 46vw" />
+            <img src="images/alexis-net.jpg" srcset="images/alexis-net-600.jpg 600w, images/alexis-net.jpg 1200w"
+                 sizes="(max-width: 940px) 100vw, 46vw"
+                 width="1200" height="900" loading="lazy"
+                 alt="Alexis Sam ready at the net during a doubles match" />
+          </picture>
+        </figure>
+
+        <div class="coach-intro-text">
+          <p class="eyebrow fade">New coach</p>
+          <h2 class="fade" style="--d:.06s">Alexis Sam joins me at Toscana</h2>
+          <div class="fade" style="--d:.12s">
+            <p>
+              Alexis played four years of Division I tennis at the University of the
+              Pacific, where she earned WCC Doubles Team of the Week honors, and she has
+              coached for six years.
+            </p>
+            <p>
+              Doubles is her favorite, so if you play with a partner, start with her
+              lesson for two. She teaches on the same courts, sets her own rates and has
+              her own calendar.
+            </p>
+          </div>
+
+          <dl class="coach-facts fade" style="--d:.16s">
+            <div><dt>Private lesson</dt><dd>$90<span>/hr</span></dd></div>
+            <div><dt>Lesson for two</dt><dd>$120<span>/hr</span></dd></div>
+            <div><dt>College tennis</dt><dd>Division I</dd></div>
+          </dl>
+
+          <div class="actions fade" style="--d:.2s">
+            <a class="btn btn-primary" href="/coaches/alexis/">See Alexis's lessons</a>
+            <a class="link-btn" href="/coaches/">Both coaches</a>
+          </div>
         </div>
       </div>
     </section>

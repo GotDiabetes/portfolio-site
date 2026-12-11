@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <!-- The coaches page: every coach as a card, each leading to their own
+       lessons. Isaac's Book button opens his calendar; Alexis's goes to
+       her page (/coaches/alexis/), where her four lessons are. English
+       only, outside the i18n build, like /coach/. -->
+  <title>Coaches · Lee Tennis Co.</title>
+  <meta name="description"
+        content="The coaches at Lee Tennis Co. in Irvine: Isaac Lee and Alexis Sam. Private lessons, lessons for two and hitting sessions at the Toscana courts." />
+  <link rel="canonical" href="https://leetennisco.com/coaches/" />
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/tennis-favicon.svg?v=lt-restored-1" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/familjen-grotesk-latin.woff2" />
+  <link rel="stylesheet" href="/tennis.css?v=20261023d" />
+  <link rel="stylesheet" href="/dark.css?v=20261020c" />
+  <link rel="stylesheet" href="/coaches.css?v=20261211" />
+  <!-- Dark mode before the first paint: the choice made on the front page,
+       else the phone's setting (dark.css). -->
+  <script>(function () { try { var t = localStorage.getItem("leeTheme"); if (t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {} })();</script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Lee Tennis Co. — home">
+        <img class="brand-logo" src="/images/lee-tennis-logo.svg?v=lt-restored-1" width="336" height="112" alt="Lee Tennis Co. — LT monogram" />
+      </a>
+      <nav class="coaches-nav" aria-label="Main">
+        <a href="/#lessons">Lessons</a>
+        <a href="/coaches/" aria-current="page">Coaches</a>
+        <a href="/#reviews">Reviews</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="coaches-hero">
+      <div class="wrap">
+        <p class="coaches-eyebrow">Lee Tennis Co. · Irvine</p>
+        <h1>Two coaches.<br />Pick your fit<span class="coach-ball" aria-hidden="true"></span></h1>
+        <p>Every coach here is signed on by Isaac. Each one sets their own rate, and you book them directly on their own calendar.</p>
+      </div>
+    </section>
+
+    <section class="coaches-list">
+      <div class="wrap coaches-grid">
+
+        <article class="coach-card">
+          <picture class="coach-photo">
+            <source type="image/webp" srcset="/images/ready-600.webp" />
+            <img src="/images/ready-600.jpg" alt="Isaac Lee ready at the baseline" loading="lazy" />
+          </picture>
+          <div class="coach-body">
+            <p class="coach-tag">Founder</p>
+            <h2>Isaac Lee</h2>
+            <p class="coach-court">Toscana courts, Irvine</p>
+            <p class="coach-rate">$80<span>/hour private</span></p>
+            <ul class="coach-offers">
+              <li>Private</li><li>Semi-private</li><li>Hitting partner</li><li>Adult clinics</li>
+            </ul>
+            <p class="coach-bio">RSPA-certified, four years of varsity tennis, 200+ players coached. Patient with beginners, direct with players who want to compete.</p>
+            <div class="coach-actions">
+              <a class="btn btn-primary" href="https://cal.com/isaac-lee-hlkghj/60-min-private-lesson">Book with Isaac</a>
+              <a class="link-btn" href="/#lessons">Isaac&rsquo;s lessons</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="coach-card">
+          <picture class="coach-photo">
+            <source type="image/webp" srcset="/images/alexis-ready-600.webp 800w, /images/alexis-ready.webp 1600w"
+                    sizes="(max-width: 760px) 100vw, 540px" />
+            <img src="/images/alexis-ready-600.jpg" srcset="/images/alexis-ready-600.jpg 800w, /images/alexis-ready.jpg 1600w"
+                 sizes="(max-width: 760px) 100vw, 540px"
+                 width="800" height="600" alt="Alexis Sam in a ready stance at the net" loading="lazy" />
+          </picture>
+          <div class="coach-body">
+            <p class="coach-tag">New coach</p>
+            <h2>Alexis Sam</h2>
+            <p class="coach-court">Toscana courts, Irvine</p>
+            <p class="coach-rate">$90<span>/hour private</span></p>
+            <ul class="coach-offers">
+              <li>Private</li><li>30-minute private</li><li>Lesson for two</li><li>Hitting session</li>
+            </ul>
+            <p class="coach-bio">Hi! I&rsquo;ve been playing tennis for 18 years and coaching for 6 years. I played four years of Division I tennis at the University of the Pacific, where I earned WCC Doubles Team of the Week honors. Doubles has always been my favorite! I love sharing my passion for tennis and helping players of all levels reach their goals, build confidence, and have fun on the court.</p>
+            <div class="coach-actions">
+              <a class="btn btn-primary" href="/coaches/alexis/#lessons">Book with Alexis</a>
+              <a class="link-btn" href="/coaches/alexis/">About Alexis</a>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <section class="coaches-how">
+      <div class="wrap">
+        <h2>Not sure who to pick?</h2>
+        <dl class="coaches-terms">
+          <div><dt>Starting out</dt><dd>Isaac. Most of his work is with developing juniors, getting the fundamentals right early. His private lesson is $80 an hour.</dd></div>
+          <div><dt>Playing doubles</dt><dd>Alexis. Doubles is her favorite: book her lesson for two with your partner, $120 an hour.</dd></div>
+          <div><dt>Want a hard hit</dt><dd>Either. Isaac&rsquo;s hitting session is $45 an hour; Alexis&rsquo;s is $80, with a former Division I player.</dd></div>
+          <div><dt>Same courts</dt><dd>Both teach at the Toscana courts in Irvine, and both are paid in person.</dd></div>
+          <div><dt>Still deciding</dt><dd><a href="mailto:21euisungisaac@gmail.com?subject=Which%20coach%3F">Email Isaac</a> and he&rsquo;ll point you to the right coach.</dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 Lee Tennis Co. &middot; Irvine, California</p>
+      <p class="footer-links"><a href="/">Private tennis lessons</a><a href="/coaches/alexis/">Alexis Sam</a></p>
+    </div>
+  </footer>
+</body>
+</html>

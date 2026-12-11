@@ -499,6 +499,19 @@ export default {
 
     // the dark-mode switch
     [`Switch to dark mode`, `تغییر به حالت تاریک`],
+
+    // December 11: the second coach (#coaches) and the Coaches link in the header
+    [`>Coaches<`, `>مربیان<`],
+    [`Alexis Sam ready at the net during a doubles match`, `Alexis Sam آماده کنار تور در یک مسابقهٔ دونفره`],
+    [`New coach`, `مربی جدید`],
+    [`Alexis Sam joins me at Toscana`, `Alexis Sam در Toscana به من پیوست`],
+    [`Alexis played four years of Division I tennis at the University of the Pacific, where she earned WCC Doubles Team of the Week honors, and she has coached for six years.`, `Alexis چهار سال در University of the Pacific تنیس Division I بازی کرده، در آنجا عنوان WCC Doubles Team of the Week را گرفته و شش سال است مربیگری می‌کند.`],
+    [`Doubles is her favorite, so if you play with a partner, start with her lesson for two. She teaches on the same courts, sets her own rates and has her own calendar.`, `دونفره بازی محبوب اوست؛ پس اگر با هم‌بازی‌تان بازی می‌کنید، با کلاس دونفرهٔ او شروع کنید. او در همان زمین‌ها درس می‌دهد، نرخ‌هایش را خودش تعیین می‌کند و تقویم خودش را دارد.`],
+    [`>Lesson for two<`, `>کلاس دونفره<`],
+    [`>College tennis<`, `>تنیس دانشگاهی<`],
+    [`>Division I<`, `>دستهٔ یک<`],
+    [`See Alexis's lessons`, `دیدن کلاس‌های Alexis`],
+    [`>Both coaches<`, `>هر دو مربی<`],
   ],
 
   ask: {

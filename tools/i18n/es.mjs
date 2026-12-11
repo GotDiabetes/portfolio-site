@@ -500,6 +500,19 @@ export default {
 
     // the dark-mode switch
     [`Switch to dark mode`, `Cambiar a modo oscuro`],
+
+    // December 11: the second coach (#coaches) and the Coaches link in the header
+    [`>Coaches<`, `>Equipo<`],
+    [`Alexis Sam ready at the net during a doubles match`, `Alexis Sam lista en la red durante un partido de dobles`],
+    [`New coach`, `Nueva entrenadora`],
+    [`Alexis Sam joins me at Toscana`, `Alexis Sam se une a mí en Toscana`],
+    [`Alexis played four years of Division I tennis at the University of the Pacific, where she earned WCC Doubles Team of the Week honors, and she has coached for six years.`, `Alexis jugó cuatro años de tenis de División I en la University of the Pacific, donde recibió el reconocimiento WCC Doubles Team of the Week, y lleva seis años como entrenadora.`],
+    [`Doubles is her favorite, so if you play with a partner, start with her lesson for two. She teaches on the same courts, sets her own rates and has her own calendar.`, `El dobles es su favorito, así que si juegas con pareja, empieza con su clase para dos. Da clases en las mismas canchas, fija sus propias tarifas y tiene su propio calendario.`],
+    [`>Lesson for two<`, `>Clase para dos<`],
+    [`>College tennis<`, `>Tenis universitario<`],
+    [`>Division I<`, `>División I<`],
+    [`See Alexis's lessons`, `Ver las clases de Alexis`],
+    [`>Both coaches<`, `>Los dos entrenadores<`],
   ],
 
   ask: {

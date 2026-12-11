@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+  <!-- ============================================================
+       Alexis Sam's own page: leetennisco.com/coaches/alexis/. Every flyer,
+       post and message about her points here, and her Book buttons are
+       here, one per lesson, on her own Cal.com calendar.
+
+       Each Book button goes to its own event on her Cal.com page
+       (cal.com/alexis-sam/…); data-cal-slot names which is which. Her
+       bio is hers word for word; the lines about each lesson and the
+       statement are ours. English only, outside the i18n build, like
+       /coach/.
+
+       Nothing here comes from her application's private answers: the
+       repository is public.
+       ============================================================ -->
+  <title>Alexis Sam, tennis coach in Irvine · Lee Tennis Co.</title>
+  <meta name="description"
+        content="Tennis lessons in Irvine with Alexis Sam, who played four years of Division I tennis at the University of the Pacific. $90/hour private, $120/hour for two." />
+  <link rel="canonical" href="https://leetennisco.com/coaches/alexis/" />
+
+  <meta property="og:type" content="profile" />
+  <meta property="og:title" content="Alexis Sam, tennis coach in Irvine · Lee Tennis Co." />
+  <meta property="og:description" content="Private lessons, lessons for two and hitting sessions at the Toscana courts in Irvine." />
+  <meta property="og:url" content="https://leetennisco.com/coaches/alexis/" />
+  <meta property="og:image" content="https://leetennisco.com/images/alexis-net.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" href="/tennis-favicon.svg?v=lt-restored-1" type="image/svg+xml" />
+  <link rel="preload" as="font" type="font/woff2" crossorigin href="/fonts/familjen-grotesk-latin.woff2" />
+  <link rel="stylesheet" href="/tennis.css?v=20261023d" />
+  <link rel="stylesheet" href="/dark.css?v=20261020c" />
+  <link rel="stylesheet" href="/coaches.css?v=20261211" />
+
+  <!-- Dark mode before the first paint: the choice made on the front page,
+       else the phone's setting (dark.css). -->
+  <script>(function () { try { var t = localStorage.getItem("leeTheme"); if (t === "dark" || (t !== "light" && window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {} })();</script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alexis Sam",
+    "jobTitle": "Tennis coach",
+    "url": "https://leetennisco.com/coaches/alexis/",
+    "image": "https://leetennisco.com/images/alexis-net.jpg",
+    "alumniOf": { "@type": "CollegeOrUniversity", "name": "University of the Pacific" },
+    "worksFor": { "@type": "SportsActivityLocation", "name": "Lee Tennis Co.", "url": "https://leetennisco.com/" }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="header">
+    <div class="wrap header-row">
+      <a class="brand" href="/" aria-label="Lee Tennis Co. — home">
+        <img class="brand-logo" src="/images/lee-tennis-logo.svg?v=lt-restored-1" width="336" height="112" alt="Lee Tennis Co. — LT monogram" />
+      </a>
+      <nav class="coaches-nav" aria-label="Main">
+        <a href="#lessons">Lessons</a>
+        <a href="#about">About</a>
+        <a href="/coaches/">Both coaches</a>
+      </nav>
+      <a class="btn btn-primary btn-sm header-cta" href="#lessons" aria-label="Book with Alexis">
+        <span class="cta-full">Book with Alexis</span><span class="cta-short" aria-hidden="true">Book</span>
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============================== HERO ==============================
+         The front page's hero with her name as the headline: the text
+         keeps to the column, the photograph runs off the right edge. -->
+    <section class="hero profile-hero">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="eyebrow">Coach at Lee Tennis Co. · Toscana courts, Irvine</p>
+          <h1>
+            <span class="drop-line"><span class="drop-word">Alexis</span></span>
+            <span class="drop-line"><span class="drop-word" style="--d:.09s">Sam<span class="coach-ball" aria-hidden="true"></span></span></span>
+          </h1>
+          <p class="hero-sub">
+            Alexis played four years of Division I tennis at the University of the Pacific
+            and has coached for six. She teaches players of every level, and doubles is
+            her favorite.
+          </p>
+
+          <dl class="hero-facts">
+            <div><dt>Private lesson</dt><dd>$90<span>/hr</span></dd></div>
+            <div><dt>Lesson for two</dt><dd>$120<span>/hr</span></dd></div>
+            <div><dt>Lessons at</dt><dd>Toscana, Irvine</dd></div>
+          </dl>
+
+          <div class="actions">
+            <a class="btn btn-primary btn-lg" href="#lessons">Book with Alexis</a>
+            <a class="btn btn-quiet btn-lg" href="/coaches/">Both coaches</a>
+          </div>
+          <p class="book-note hero-note">No card, no deposit: booking just holds the time.</p>
+        </div>
+
+        <figure class="hero-photo">
+          <picture>
+            <source type="image/webp" srcset="/images/alexis-backhand-480.webp 480w, /images/alexis-backhand.webp 960w"
+                    sizes="(max-width: 940px) 100vw, 46vw" />
+            <img src="/images/alexis-backhand.jpg" srcset="/images/alexis-backhand-480.jpg 480w, /images/alexis-backhand.jpg 960w"
+                 sizes="(max-width: 940px) 100vw, 46vw"
+                 width="960" height="1280" fetchpriority="high"
+                 alt="Alexis Sam finishing a two-handed backhand in a University of the Pacific match" />
+          </picture>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ========================= STATEMENT BAND =========================
+         One sentence of hers, as the front page's band carries one of
+         Isaac's. It is in her bio below too: a pull quote. -->
+    <section class="statement">
+      <div class="wrap">
+        <figure>
+          <blockquote>Doubles has always been my favorite!</blockquote>
+          <figcaption>Alexis Sam</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- ============================ LESSONS ============================
+         Her four lessons, each with its own button to its own event on
+         her calendar. data-cal-slot names which link goes where. -->
+    <section class="wrap section" id="lessons">
+      <header class="section-head">
+        <p class="eyebrow">Lessons</p>
+        <h2>Lessons with Alexis</h2>
+        <p class="section-sub">Four ways to get on court. Each one is booked on her own calendar and paid in person.</p>
+      </header>
+
+      <ul class="rates">
+        <li class="rate">
+          <div class="rate-what">
+            <h3>Private lesson</h3>
+            <p>60 minutes. One player, one coach.</p>
+          </div>
+          <p class="price">$90<span>/hour</span></p>
+          <a class="btn btn-primary btn-sm" href="https://cal.com/alexis-sam/60-min-private-lesson" data-cal-slot="60-min-private"
+             aria-label="Book a 60-minute private lesson with Alexis">Book</a>
+        </li>
+        <li class="rate">
+          <div class="rate-what">
+            <h3>Private lesson, 30 minutes</h3>
+            <p>Half an hour on one thing.</p>
+          </div>
+          <p class="price">$50<span>/30 min</span></p>
+          <a class="btn btn-primary btn-sm" href="https://cal.com/alexis-sam/30-min-private-lesson" data-cal-slot="30-min-private"
+             aria-label="Book a 30-minute private lesson with Alexis">Book</a>
+        </li>
+        <li class="rate">
+          <div class="rate-what">
+            <h3>Lesson for two</h3>
+            <p>60 minutes, two players. Bring your doubles partner.</p>
+          </div>
+          <p class="price">$120<span>/hour</span><small>$60 each</small></p>
+          <a class="btn btn-primary btn-sm" href="https://cal.com/alexis-sam/60-min-semi-private-lesson" data-cal-slot="60-min-semi-private"
+             aria-label="Book a 60-minute lesson for two with Alexis">Book</a>
+        </li>
+        <li class="rate">
+          <div class="rate-what">
+            <h3>Hitting session</h3>
+            <p>60 minutes of rallying with a former Division I player.</p>
+          </div>
+          <p class="price">$80<span>/hour</span></p>
+          <a class="btn btn-primary btn-sm" href="https://cal.com/alexis-sam/60-min-hitting-session" data-cal-slot="60-min-hitting"
+             aria-label="Book a 60-minute hitting session with Alexis">Book</a>
+        </li>
+      </ul>
+      <p class="rates-note">No card and no deposit: booking holds the time and you pay Alexis in person. Her calendar opens 10 days ahead.</p>
+    </section>
+
+    <!-- ============================= ABOUT =============================
+         The front page's About, for her: photograph, facts and numbers on
+         one side, her own words on the other. The words are hers exactly
+         as she wrote them. -->
+    <section class="band profile-about" id="about">
+      <div class="wrap section">
+        <div class="two-col">
+          <div class="about-side">
+            <figure class="about-photo">
+              <picture>
+                <source type="image/webp" srcset="/images/alexis-net-600.webp 600w, /images/alexis-net.webp 1200w"
+                        sizes="(max-width: 940px) 100vw, 430px" />
+                <img src="/images/alexis-net.jpg" srcset="/images/alexis-net-600.jpg 600w, /images/alexis-net.jpg 1200w"
+                     sizes="(max-width: 940px) 100vw, 430px"
+                     width="1200" height="900" loading="lazy"
+                     alt="Alexis Sam ready at the net during a doubles match" />
+              </picture>
+            </figure>
+            <dl class="facts">
+              <div><dt>Home court</dt><dd>Toscana, Irvine</dd></div>
+              <div><dt>College tennis</dt><dd>Division I</dd></div>
+              <div><dt>School</dt><dd>University of the Pacific</dd></div>
+              <div><dt>Honors</dt><dd>WCC Doubles Team of the Week</dd></div>
+            </dl>
+            <ul class="coach-counts" aria-label="In numbers">
+              <li><b>18</b><span>Years playing</span></li>
+              <li><b>6</b><span>Years coaching</span></li>
+              <li><b>4</b><span>Years of Division I</span></li>
+            </ul>
+          </div>
+
+          <div class="about-text">
+            <p class="eyebrow">In her words</p>
+            <h2>About Alexis</h2>
+            <figure class="in-words">
+              <blockquote>
+                <p>
+                  Hi! I&rsquo;ve been playing tennis for 18 years and coaching for 6 years. I
+                  played four years of Division I tennis at the University of the Pacific,
+                  where I earned WCC Doubles Team of the Week honors. Doubles has always
+                  been my favorite!
+                </p>
+                <p>
+                  I love sharing my passion for tennis and helping players of all levels
+                  reach their goals, build confidence, and have fun on the court.
+                </p>
+              </blockquote>
+              <figcaption>
+                <span class="avatar"><img src="/images/alexis-avatar.jpg" width="184" height="184" loading="lazy" alt="" /></span>
+                <span><strong>Alexis Sam</strong>Coach, Lee Tennis Co.</span>
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========================== PHOTOGRAPHS ========================== -->
+    <section class="photos wrap profile-photos" id="in-action">
+      <header class="section-head">
+        <p class="eyebrow">On court</p>
+        <h2>In action</h2>
+      </header>
+
+      <div class="photo-strip">
+        <figure class="photo">
+          <picture>
+            <source type="image/webp" srcset="/images/alexis-serve-600.webp 600w, /images/alexis-serve.webp 1140w"
+                    sizes="(max-width: 680px) 100vw, (max-width: 940px) 50vw, 380px" />
+            <img src="/images/alexis-serve.jpg" srcset="/images/alexis-serve-600.jpg 600w, /images/alexis-serve.jpg 1140w"
+                 sizes="(max-width: 680px) 100vw, (max-width: 940px) 50vw, 380px"
+                 width="1140" height="1425" loading="lazy"
+                 alt="Alexis Sam at full stretch on a serve" />
+          </picture>
+          <figcaption class="photo-tag">Serve</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <picture>
+            <source type="image/webp" srcset="/images/alexis-low-600.webp 600w, /images/alexis-low.webp 1200w"
+                    sizes="(max-width: 680px) 100vw, (max-width: 940px) 50vw, 380px" />
+            <img src="/images/alexis-low.jpg" srcset="/images/alexis-low-600.jpg 600w, /images/alexis-low.jpg 1200w"
+                 sizes="(max-width: 680px) 100vw, (max-width: 940px) 50vw, 380px"
+                 width="1200" height="1500" loading="lazy"
+                 alt="Alexis Sam getting low for a backhand, eyes on the ball" />
+          </picture>
+          <figcaption class="photo-tag">Backhand</figcaption>
+        </figure>
+
+        <figure class="photo">
+          <picture>
+            <source type="image/webp" srcset="/images/alexis-toss-600.webp 600w, /images/alexis-toss.webp 1008w"
+                    sizes="(max-width: 680px) 100vw, (max-width: 940px) 50vw, 380px" />
+            <img src="/images/alexis-toss.jpg" srcset="/images/alexis-toss-600.jpg 600w, /images/alexis-toss.jpg 1008w"
+                 sizes="(max-width: 680px) 100vw, (max-width: 940px) 50vw, 380px"
+                 width="1008" height="1260" loading="lazy"
+                 alt="Alexis Sam tossing the ball to serve, seen from behind" />
+          </picture>
+          <figcaption class="photo-tag">Toss</figcaption>
+        </figure>
+      </div>
+      <p class="photo-credits">Playing for the University of the Pacific.</p>
+    </section>
+
+    <!-- ============================ CONTACT ============================ -->
+    <section class="contact" id="contact">
+      <div class="wrap section contact-grid">
+        <div class="contact-text">
+          <h2>Get on court with Alexis</h2>
+          <p>Pick a lesson and a time on her calendar. If you are choosing between coaches, the coaches page puts the two side by side.</p>
+          <div class="actions">
+            <a class="btn btn-invert btn-lg" href="#lessons">Book with Alexis</a>
+            <a class="btn btn-outline btn-lg" href="/coaches/">Both coaches</a>
+          </div>
+          <p class="book-note">Booking just holds the time: no card, no deposit. You pay in person.</p>
+        </div>
+        <dl class="contact-details">
+          <div><dt>Court</dt><dd>Toscana Apartments tennis courts, Irvine</dd></div>
+          <div><dt>Questions</dt><dd><a href="mailto:21euisungisaac@gmail.com?subject=Lessons%20with%20Alexis">21euisungisaac@gmail.com</a></dd></div>
+        </dl>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-row">
+      <p>&copy; 2026 Lee Tennis Co. &middot; Irvine, California</p>
+      <p class="footer-links"><a href="/">Private tennis lessons</a><a href="/coaches/">Coaches</a></p>
+    </div>
+  </footer>
+</body>
+</html>

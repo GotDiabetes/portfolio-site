@@ -1,0 +1,228 @@
+/* ============================================================================
+   Coaches: three places, one file.
+
+     1. The second-coach section on the front page (#coaches).
+     2. The coaches page (/coaches/): every coach as a card.
+     3. A coach's own page (/coaches/alexis/): hero, statement, rates, about,
+        photographs, contact.
+
+   It sits on tennis.css and reuses its parts (hero, statement, photo strip,
+   contact band, buttons), so the pages read as the front page's own. Colours
+   come from the tokens only; dark.css turns them with the rest of the site
+   and nothing here names a dark colour.
+
+   Yellow is the ball's and nothing else's: the full stop of a headline, as
+   on the translated front pages. Tags and labels are black and white.
+   ========================================================================== */
+
+
+/* ------------------------------------------------- 1. On the front page --
+   The hero's layout turned round: the text keeps to the column and the
+   photograph runs off the left edge of the screen, where the hero's runs
+   off the right. One side only, so the page still reads as a column. */
+.coach-intro { padding-block: var(--section-y); overflow: hidden; }
+.coach-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: center;
+}
+.coach-intro-photo {
+  margin: 0; overflow: hidden;
+  /* Cut by the screen on the outside, softened on the inside. */
+  border-start-start-radius: 0; border-end-start-radius: 0;
+}
+.coach-intro-photo picture { display: block; }
+.coach-intro-photo img { width: 100%; aspect-ratio: 4/3; object-fit: cover; object-position: 32% 50%; }
+.coach-intro-text {
+  padding-inline-end: max(var(--pad), calc((100vw - var(--wrap)) / 2 + var(--pad)));
+}
+.coach-intro-text h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); margin-bottom: 1.4rem; }
+.coach-intro-text p { color: var(--muted); max-width: 54ch; }
+.coach-intro .actions { align-items: center; gap: .7rem 1.5rem; }
+
+/* Her prices, at the size every price on the site is set (the hero's facts
+   row, without the hero's scoreboard). */
+.coach-facts {
+  display: flex; flex-wrap: wrap; gap: 1.5rem 2.5rem;
+  margin: 1.75rem 0 0; padding-top: 1.25rem;
+  border-top: 1px solid var(--line);
+}
+.coach-facts dt { font-size: .8125rem; color: var(--muted); margin-bottom: .3rem; }
+.coach-facts dd { font-size: 1.6rem; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.coach-facts dd span { font-size: .875rem; font-weight: 400; color: var(--muted); letter-spacing: 0; }
+
+/* This section's own arrival: the photograph opens from its middle line
+   outwards, like two players stepping apart to cover the court. The hero's
+   rises and About's wipes across; tennis.js adds is-in, and the last rule
+   is the failsafe for a script that never arrives. */
+.js .coach-intro-photo.fade-img picture { clip-path: inset(0 50% 0 50%); transition: clip-path 1.2s cubic-bezier(.77, 0, .18, 1); }
+.js .coach-intro-photo.fade-img.is-in picture { clip-path: inset(0); }
+html.js:not(.reveal-on) .coach-intro-photo.fade-img picture { animation: revealFailsafe .4s 2.5s forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .js .coach-intro-photo.fade-img picture { clip-path: none; transition: none; }
+}
+
+@media (max-width: 940px) {
+  .coach-intro-grid { grid-template-columns: 1fr; }
+  .coach-intro-photo { border-radius: 0; }
+  .coach-intro-photo img { aspect-ratio: 3/2; }
+  .coach-intro-text { padding-inline: var(--pad); }
+}
+@media (max-width: 680px) {
+  .coach-intro .actions { align-items: stretch; }
+  .coach-facts { gap: 1.25rem 2.25rem; }
+  .coach-facts dd { font-size: 1.35rem; }
+}
+
+
+/* ------------------------------------------------ Shared by both pages --
+   The header's links (the front page's own menu needs tennis.js, which
+   these pages don't load), and the ball that ends a headline. */
+.coaches-nav { display: flex; gap: clamp(1rem, 2.5vw, 2rem); margin-inline-start: auto; font-size: .9375rem; }
+.coaches-nav a { color: var(--muted); text-decoration: none; transition: color var(--dur-ui) var(--ease); }
+.coaches-nav a:hover { color: var(--text); }
+.coaches-nav a[aria-current="page"] { color: var(--text); text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+.coach-ball { display: inline-block; width: .17em; height: .17em; margin-inline-start: .07em; border-radius: 50%; background: #d9ef3f; }
+
+/* The focus ring is the text colour, which vanishes on the black bands. */
+.coaches-hero :focus-visible { outline-color: #fff; }
+.coaches-hero ::selection { background: #fff; color: var(--ink); }
+
+/* A note across the top while a page is still a mock-up. */
+.mock-note {
+  margin: 0; padding: .55rem var(--pad); text-align: center;
+  background: var(--bg-soft); color: var(--text); border-bottom: 1px solid var(--line);
+  font-size: .8125rem; font-weight: 600;
+}
+
+
+/* -------------------------------------------------- 2. The coaches page -- */
+.coaches-hero { background: var(--ink); color: #fff; padding-block: clamp(3.5rem, 8vw, 6rem); }
+.coaches-eyebrow { margin: 0 0 1rem; font-size: .875rem; color: rgba(255, 255, 255, .62); }
+.coaches-hero h1 { font-size: clamp(2.75rem, min(8vw, 12vh), 5.5rem); line-height: .96; letter-spacing: -.055em; }
+.coaches-hero p:last-child { max-width: 36rem; margin: clamp(1.25rem, 3vw, 2rem) 0 0; font-size: 1.125rem; line-height: 1.6; color: rgba(255, 255, 255, .78); }
+
+.coaches-list { padding-block: var(--section-y); }
+.coaches-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.25rem, 3vw, 2.5rem); }
+.coach-card { display: grid; grid-template-rows: auto 1fr; border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; background: var(--card); }
+.coach-photo { display: block; aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-soft); }
+.coach-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 30%; display: block; }
+
+.coach-body { display: grid; align-content: start; justify-items: start; gap: .45rem; padding: clamp(1.25rem, 2.5vw, 1.75rem); }
+.coach-body p, .coach-body h2 { margin: 0; }
+.coach-tag { font-size: .8125rem; color: var(--muted); }
+.coach-body h2 { font-size: clamp(1.6rem, 2.6vw, 2rem); letter-spacing: -.04em; line-height: 1.1; }
+.coach-court { color: var(--muted); }
+.coach-body .coach-rate { margin-top: .4rem; color: var(--text); font-size: 1.6rem; font-weight: 600; letter-spacing: -.03em; line-height: 1.2; font-variant-numeric: tabular-nums; }
+.coach-rate span { font-size: .875rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+.coach-offers { display: flex; flex-wrap: wrap; gap: .4rem; margin: .3rem 0 0; padding: 0; list-style: none; }
+.coach-offers li { padding: .25rem .65rem; border: 1px solid var(--line); border-radius: 999px; font-size: .8125rem; }
+.coach-body .coach-bio { margin-top: .5rem; line-height: 1.55; max-width: 34rem; color: var(--muted); }
+.coach-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1rem; }
+
+.coaches-how { background: var(--bg-soft); padding-block: var(--section-y); }
+.coaches-how h2 { font-size: clamp(1.75rem, 3.4vw, 2.5rem); }
+.coaches-terms { margin: 2rem 0 0; border-top: 1px solid var(--line); }
+.coaches-terms > div { display: grid; grid-template-columns: 13rem minmax(0, 42rem); gap: .25rem 2rem; padding-block: 1.05rem; border-bottom: 1px solid var(--line); }
+.coaches-terms dt { font-weight: 600; }
+.coaches-terms dd { margin: 0; color: var(--muted); }
+.coaches-terms a { color: var(--text); text-underline-offset: 4px; }
+
+@media (max-width: 760px) {
+  .coaches-grid { grid-template-columns: 1fr; }
+  .coaches-nav a:not([aria-current]) { display: none; }
+  .coaches-terms > div { grid-template-columns: 1fr; }
+  .coach-actions .btn { width: 100%; }
+}
+
+
+/* ------------------------------------------------ 3. A coach's own page --
+   The front page's order, for one coach: hero, statement band, the offer,
+   about, photographs, contact band. The parts are tennis.css's; what
+   follows is only what differs. */
+
+/* Hero. The name is the headline, each word on its own line and dropped in
+   from behind the line above, as the front page's is. No script: the
+   animation runs once on load and the resting state is the plain page. */
+.profile-hero h1 { margin-bottom: 1.4rem; }
+.profile-hero .drop-word { display: inline-block; }
+.profile-hero .hero-photo img { object-position: 38% 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .profile-hero .drop-word { animation: profileDrop .85s var(--ease) both; animation-delay: var(--d, 0s); }
+  .profile-hero .hero-photo picture { display: block; animation: profileShutter 1.25s cubic-bezier(.77, 0, .18, 1) .05s both; }
+  .profile-hero .hero-photo img { animation: profileSettle 1.6s var(--ease) .05s both; }
+}
+@keyframes profileDrop { from { transform: translateY(125%); opacity: 0; } }
+@keyframes profileShutter { from { clip-path: inset(100% 0 0 0); } }
+@keyframes profileSettle { from { transform: scale(1.14); } }
+
+/* The statement band, with who said it. */
+.statement figure { margin: 0; }
+.statement figcaption { margin-top: 1.25rem; font-size: .875rem; color: rgba(255, 255, 255, .66); }
+
+/* Rates: a list on hairlines, not four cards. Name and a line about it,
+   the price at figure size, then its own Book button. */
+.rates { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
+.rate {
+  display: grid; grid-template-columns: minmax(0, 1fr) 11rem auto;
+  align-items: center; gap: .5rem 2rem;
+  padding-block: 1.35rem; border-bottom: 1px solid var(--line);
+}
+.rate h3 { font-size: 1.125rem; }
+.rate-what p { margin: .2rem 0 0; color: var(--muted); max-width: 46ch; }
+.rates .price { margin: 0; font-variant-numeric: tabular-nums; }
+.rates .price small { display: block; margin-top: .15rem; font-size: .8125rem; font-weight: 400; letter-spacing: 0; color: var(--muted); }
+/* A Book button that has no calendar behind it yet. */
+.btn[aria-disabled="true"] { opacity: .45; pointer-events: none; }
+.rates-note { margin: 1.25rem 0 0; font-size: .875rem; color: var(--muted); max-width: 60ch; }
+
+/* About: the photograph, the facts and the numbers on one side, her own
+   words on the other, as on the front page. */
+.profile-about .two-col { align-items: start; }
+.profile-about .about-photo img { aspect-ratio: 4/3; object-position: 32% 50%; }
+.coach-counts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: 1rem 2.25rem; margin: 1.5rem 0 0; padding: 0; list-style: none; }
+.coach-counts li { display: grid; gap: .15rem; }
+.coach-counts b { font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 700; letter-spacing: -0.04em; line-height: 1; font-variant-numeric: tabular-nums; }
+.coach-counts span { font-size: .875rem; color: var(--muted); }
+
+.in-words { margin: 0; }
+.in-words blockquote { margin: 0; }
+/* Her words are the section, so they are set a size up from body copy:
+   that is also what brings this column level with the photograph's. */
+.profile-about .in-words p { color: var(--text); font-size: clamp(1.1875rem, 1.9vw, 1.5rem); line-height: 1.5; letter-spacing: -0.01em; max-width: none; }
+.in-words figcaption {
+  display: flex; align-items: center; gap: .85rem;
+  margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid var(--line);
+  font-size: .9375rem; color: var(--muted);
+}
+.in-words figcaption strong { display: block; color: var(--text); font-weight: 600; }
+
+/* Photographs: the front page's strip. Here they are pictures, not
+   buttons, so the label is always on. */
+.profile-photos .photo { margin: 0; }
+.profile-photos .photo-tag { opacity: 1; transform: none; }
+
+@media (max-width: 940px) {
+  .profile-about .about-side { display: contents; }
+  .profile-about .about-photo { order: -1; }
+  .profile-about .facts { order: 1; margin-top: 0; }
+  .coach-counts { order: 2; margin-top: 0; }
+}
+@media (max-width: 760px) {
+  .rate { grid-template-columns: minmax(0, 1fr) auto; }
+  .rate-what { grid-column: 1 / -1; }
+  .rates .btn { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .coach-counts { gap: 1rem 1.25rem; }
+  .coach-counts b { font-size: 1.85rem; }
+}
+
+/* The header with six links: Spanish has the longest labels, and with
+   "Equipo" added the row ran about 27px past its padding at every desktop
+   width (the row never grows past 1,060px). A tighter row keeps it in. */
+@media (min-width: 1161px) {
+  :root:lang(es) .nav { gap: 1.25rem; }
+  :root:lang(es) .header-row { gap: 1.2rem; }
+}

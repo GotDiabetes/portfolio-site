@@ -495,6 +495,19 @@ export default {
 
     // the dark-mode switch
     [`Switch to dark mode`, `ダークモードに切り替え`],
+
+    // December 11: the second coach (#coaches) and the Coaches link in the header
+    [`>Coaches<`, `>コーチ<`],
+    [`Alexis Sam ready at the net during a doubles match`, `ダブルスの試合中、ネット前で構える Alexis Sam`],
+    [`New coach`, `新しいコーチ`],
+    [`Alexis Sam joins me at Toscana`, `Alexis Sam が Toscana に加わりました`],
+    [`Alexis played four years of Division I tennis at the University of the Pacific, where she earned WCC Doubles Team of the Week honors, and she has coached for six years.`, `Alexis は University of the Pacific でディビジョン I のテニスを4年間プレーし、WCC の週間最優秀ダブルスチーム（Doubles Team of the Week）に選ばれました。コーチ歴は6年です。`],
+    [`Doubles is her favorite, so if you play with a partner, start with her lesson for two. She teaches on the same courts, sets her own rates and has her own calendar.`, `いちばん好きなのはダブルス。パートナーと一緒にプレーするなら、まずは2人レッスンからどうぞ。同じコートで教えていて、料金と予約カレンダーは Alexis 自身のものです。`],
+    [`>Lesson for two<`, `>2人レッスン<`],
+    [`>College tennis<`, `>大学テニス<`],
+    [`>Division I<`, `>ディビジョン I<`],
+    [`See Alexis's lessons`, `Alexis のレッスンを見る`],
+    [`>Both coaches<`, `>コーチ2人を見る<`],
   ],
 
   ask: {
