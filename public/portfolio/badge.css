@@ -1,16 +1,34 @@
 /* ============================================================================
    Isaac Lee — the ZEP badge in Experience (badge.js builds it).
 
-   Everything here is the paper and ink tokens, so both themes resolve without
-   a second rule: a paper badge with a hairline edge on an ink strap, cream on
-   dark. One sienna rule on the front, one sienna frame on the back, both
-   strokes. Square corners; the slot the strap passes through is the only
-   round thing.
+   The badge itself is drawn by badge.js on a canvas: a glossy card on a
+   woven strap, lit, so there is almost nothing here to dress. This file
+   places the pieces and holds the badge's two colours.
 
    The badge exists only above the 40rem breakpoint and only on screen. Below
    it, and on paper, the margin column is the plain date, place and logo. The
    date and place are always the column's own text, above the badge.
    ========================================================================== */
+
+/* The card's sheet and the strap. The card is the paper a shade off the
+   page, so it reads as a thing in front of it: a little whiter in the light
+   theme, a little lifted in the dark. The strap is the ink. Declared in all
+   three palette blocks (the Twin Palette Rule). badge.js reads them, and
+   paints again when the theme turns. */
+:root {
+  --badge-card: #fffefb;
+  --badge-band: #1a1a17;
+}
+:root[data-theme="dark"] {
+  --badge-card: #211f17;
+  --badge-band: #eae6da;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --badge-card: #211f17;
+    --badge-band: #eae6da;
+  }
+}
 
 .badge-rig, .badge-space { display: none; }
 
@@ -19,14 +37,14 @@
   .has-badge > .entry-when { position: relative; }
 
   /* The badge carries the logo; the date and place stay in the column,
-     and the strap hangs from a peg just under them (badge.js places it). */
+     and the strap hangs from a clip just under them (badge.js places it). */
   .has-badge > .entry-when > .entry-logo { display: none; }
 
   /* Holds the column open to the foot of the badge, so the ZEP QUIZ plate
      under the entry starts below it. badge.js sets the height. */
   .badge-space { display: block; flex-shrink: 0; }
 
-  /* A point, not a box: nothing here takes the pointer but the badge. */
+  /* A point, not a box: nothing here takes the pointer but the button. */
   .badge-rig {
     position: absolute;
     left: 0;
@@ -39,42 +57,24 @@
   }
 }
 
-/* The peg the strap hangs from: a sienna mark, like the bullet. */
-.badge-peg {
+/* Far wider than the column, so the card can be pulled out over the page.
+   It is see-through and takes no pointer, so the text under it still
+   selects and its links still work. badge.js sets its place and size. */
+.badge-canvas {
   position: absolute;
-  width: 5px;
-  height: 5px;
-  margin: -2.5px 0 0 -2.5px;
-  border-radius: 50%;
-  background: var(--accent);
+  display: block;
+  max-width: none;
+  pointer-events: none;
 }
 
-.badge-strap {
+/* The button: an empty box that keeps to the card's outline (badge.js moves
+   it), for the hand, the keyboard and the page's focus ring. */
+.badge-handle {
   position: absolute;
   left: 0;
   top: 0;
-  width: 1px;
-  height: 1px;
-  overflow: visible;
-}
-.badge-strap path { fill: none; stroke-linecap: butt; }
-.badge-strap__band { stroke: var(--ink); stroke-width: var(--badge-strap); }
-.badge-strap__weave {
-  stroke: var(--paper);
-  stroke-opacity: .09;
-  stroke-width: var(--badge-strap);
-  stroke-dasharray: 1 3;
-}
-.badge-strap__edge { stroke: var(--paper); stroke-opacity: .18; stroke-width: 1; }
-
-/* The badge hangs from its slot, so the slot's centre is its origin. */
-.badge {
-  position: absolute;
-  left: -4rem;
-  top: calc(var(--badge-slot) * -1);
   display: block;
-  width: 8rem;
-  transform-origin: 50% var(--badge-slot);
+  border-radius: .5rem;
   cursor: grab;
   pointer-events: auto;
   touch-action: none;
@@ -82,74 +82,5 @@
   -webkit-user-select: none;
   -webkit-tap-highlight-color: transparent;
 }
-.badge[data-held] { cursor: grabbing; }
-
-/* Both faces share one grid cell, so the badge is as tall as its front. */
-.badge__rotor {
-  display: grid;
-  transform-style: preserve-3d;
-}
-.badge__face {
-  position: relative;
-  grid-area: 1 / 1;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1.35rem .5rem .65rem;
-  text-align: center;
-  background: var(--paper);
-  border: 1px solid var(--rule);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-}
-.badge__face--back {
-  justify-content: center;
-  transform: rotateY(180deg);
-}
-
-/* Filled with ink: it is the strap, seen through the slot. */
-.badge__slot {
-  position: absolute;
-  top: calc(var(--badge-slot) - 3.5px);
-  left: 50%;
-  width: 1.9rem;
-  height: 7px;
-  margin-left: -.95rem;
-  border-radius: 999px;
-  background: var(--ink);
-}
-
-.badge__logo { width: 4.5rem; margin-bottom: .45rem; }
-
-/* Two classes deep, to beat .entry-when span and the margin column's mono. */
-.entry-when .badge__name {
-  font-family: var(--serif);
-  font-size: 1rem;
-  line-height: 1.2;
-  letter-spacing: normal;
-  color: var(--ink);
-}
-.entry-when .badge__rule {
-  display: block;
-  flex-shrink: 0;
-  width: 1.25rem;
-  height: 1px;
-  margin: .35rem 0 .4rem;
-  background: var(--accent);
-}
-.entry-when .badge__role {
-  font-family: var(--serif);
-  font-size: .75rem;
-  font-style: italic;
-  line-height: 1.28;
-  letter-spacing: normal;
-  color: var(--muted);
-}
-.badge__mark {
-  display: grid;
-  place-items: center;
-  width: 4.75rem;
-  height: 4.75rem;
-  border: 1px solid var(--accent);
-}
-.badge__mark svg { display: block; width: 3.25rem; height: auto; color: var(--ink); }
+.badge-handle[hidden] { display: none; }
+.badge-handle[data-held] { cursor: grabbing; }

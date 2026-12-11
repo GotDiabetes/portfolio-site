@@ -113,7 +113,8 @@
 .folder__item[data-lead] { z-index: 11; }
 
 /* A sheet reads like its entry: serif title, italic muted role, mono date,
-   here in that order down the page, with the date at the foot. */
+   here in that order down the page, with the date at the foot. Above them
+   is the entry's picture, in a strip that runs to the sheet's edges. */
 .folder__sheet {
   display: flex;
   flex-direction: column;
@@ -130,6 +131,37 @@
 @media (hover: hover) {
   .folder__sheet:hover { border-color: var(--accent); }
 }
+/* The strip is a fixed height, so a picture arriving late moves nothing,
+   and it bleeds through the sheet's padding to its hairline. A photograph
+   fills it; a logo or a mark sits inside it with air round it. */
+.folder__plate {
+  position: relative;
+  display: block;
+  flex-shrink: 0;
+  height: 4.25rem;
+  margin: -.55rem -.65rem .55rem;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rule);
+}
+.folder__plate img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+}
+.folder__plate[data-kind="photo"] img { object-fit: cover; }
+.folder__plate[data-kind="logo"] img { padding: .7rem .8rem; object-fit: contain; }
+/* One-colour artwork, drawn in the page's ink through a mask, so it turns
+   with the theme without a filter. folder.js sets the mask's image. */
+.folder__mark {
+  position: absolute;
+  inset: .8rem .9rem;
+  background: var(--ink);
+  -webkit-mask: center / contain no-repeat;
+  mask: center / contain no-repeat;
+}
+
 .folder__title {
   display: block;
   font-size: .875rem;
@@ -167,6 +199,7 @@
    rather than any type size, so the fan stays near the wide column's height. */
 .folder[data-narrow] .folder__sheet { padding: .45rem .55rem .5rem; }
 .folder[data-narrow] .folder__title::after { display: none; }
+.folder[data-narrow] .folder__plate { display: none; }
 .folder[data-narrow] .folder__role { margin-top: .2rem; }
 
 @media (prefers-reduced-motion: reduce) {

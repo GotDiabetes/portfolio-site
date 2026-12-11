@@ -40,10 +40,12 @@
   <link rel="stylesheet" href="/heart.css?v=20261028" />
   <!-- The October 30 set (ideas from reactbits.dev, rebuilt in plain JS):
        the counting lead, the projects folder, the stickers, the ZEP badge.
-       The card's back face lives in holo.js. -->
-  <link rel="stylesheet" href="folder.css?v=20261104" />
+       The card's back face lives in holo.js. The badge is the one that
+       needs three.js; badge.js fetches it only when the ZEP entry is near
+       the screen, and only above 40rem. -->
+  <link rel="stylesheet" href="folder.css?v=20261207" />
   <link rel="stylesheet" href="stickers.css?v=20261030" />
-  <link rel="stylesheet" href="badge.css?v=20261104" />
+  <link rel="stylesheet" href="badge.css?v=20261207" />
   <!-- The tennis site's Worker, for the heart's count (heart.js). -->
   <meta name="jev-endpoint" content="https://lee-tennis-jev.leetennis.workers.dev" />
 
@@ -299,10 +301,15 @@
       <!-- The folder (folder.js, folder.css): an index of the four entries
            below as sheets in a manila folder, which opens when it scrolls
            into view; a sheet jumps to its entry. Built from the entries
-           themselves, so it never says anything they don't. -->
+           themselves, so it never says anything they don't. Each sheet
+           carries its entry's picture: the logo in the margin where there is
+           one, otherwise the one named in data-sheet-image ("mark" is
+           one-colour artwork drawn in the page's ink; "photo" is cropped
+           about data-sheet-focus). -->
       <div class="folder fade" data-folder hidden></div>
 
-      <article class="entry fade" id="project-tennis">
+      <article class="entry fade" id="project-tennis"
+               data-sheet-image="/images/lee-tennis-logo.svg" data-sheet-kind="mark">
         <p class="entry-when">2026</p>
         <div class="entry-body">
           <h3><a href="/">Lee Tennis Co.</a></h3>
@@ -313,7 +320,8 @@
         </div>
       </article>
 
-      <article class="entry fade" id="project-research">
+      <article class="entry fade" id="project-research"
+               data-sheet-image="/images/ring/poster.webp" data-sheet-kind="photo" data-sheet-focus="50% 52%">
         <p class="entry-when">Sep &ndash; Nov 2025<span>Irvine, CA</span></p>
         <div class="entry-body">
           <h3>AI's economic impact on entry-level jobs in the U.S.</h3>
@@ -526,9 +534,9 @@
   <script src="holo.js?v=20261030" defer></script>
   <script src="/heart.js?v=20261028c" defer></script>
   <script src="count.js?v=20261030" defer></script>
-  <script src="folder.js?v=20261030" defer></script>
+  <script src="folder.js?v=20261207" defer></script>
   <script src="stickers.js?v=20261030" defer></script>
-  <script src="badge.js?v=20261104" defer></script>
+  <script src="badge.js?v=20261207" defer></script>
   <script src="/ring.js?v=6" defer></script>
   <script src="/focus.js?v=1" defer></script>
 </body>

@@ -3,8 +3,12 @@
 
    Under the Projects and leadership heading, an index of the section as
    sheets in a manila folder: one sheet per entry below, each holding the
-   entry's title, its role and its date, read from the entries themselves
-   so the folder never says anything they don't. It opens by itself once,
+   entry's picture, its title, its role and its date, read from the entries
+   themselves so the folder never says anything they don't. The picture is
+   the logo in the entry's margin where it has one; an entry without one
+   names its own in data-sheet-image (data-sheet-kind "mark" for one-colour
+   artwork, drawn in the page's ink, or "photo", cropped about
+   data-sheet-focus). It opens by itself once,
    the first time it is mostly on screen, and stays open; a click on the
    folder closes or opens it. Each sheet is a link to its entry, and the
    page's own scroll-behavior (styles.css: smooth, or instant under reduced
@@ -76,6 +80,37 @@
   function make(tag, cls) { var el = document.createElement(tag); if (cls) el.className = cls; return el; }
   function clamp(v, lo, hi) { return Math.max(lo, Math.min(hi, v)); }
 
+  /* The strip across the top of a sheet. Decorative: the title under it
+     says what it is, so it stays out of the link's name. A logo keeps the
+     entry's own dark-theme treatment (entry-logo--invert, styles.css). */
+  function plateFor(entry) {
+    var src = entry.getAttribute("data-sheet-image");
+    var kind = entry.getAttribute("data-sheet-kind") === "mark" ? "mark" : "photo";
+    var logo = entry.querySelector(".entry-when img.entry-logo");
+    if (!src && !logo) return null;
+    if (!src) { src = logo.getAttribute("src"); kind = "logo"; }
+    var plate = make("span", "folder__plate");
+    plate.setAttribute("aria-hidden", "true");
+    plate.setAttribute("data-kind", kind);
+    if (kind === "mark") {
+      var mark = make("span", "folder__mark");
+      var url = 'url("' + src.replace(/["\\]/g, "") + '")';
+      mark.style.webkitMaskImage = url;
+      mark.style.maskImage = url;
+      plate.appendChild(mark);
+      return plate;
+    }
+    var img = make("img", kind === "logo" && logo.classList.contains("entry-logo--invert") ? "entry-logo--invert" : "");
+    img.src = src;
+    img.alt = "";
+    img.decoding = "async";
+    img.draggable = false;
+    var focus = entry.getAttribute("data-sheet-focus");
+    if (kind === "photo" && focus) img.style.objectPosition = focus;
+    plate.appendChild(img);
+    return plate;
+  }
+
   /* ---------------------------------------------------------- 1. Build --
      Back (the folder's rear wall and tab, drawn as one SVG outline), the
      flap (a real <button>), and the sheets (a list of links). The flap
@@ -108,6 +143,8 @@
     var li = make("li", "folder__item");
     var a = make("a", "folder__sheet");
     a.setAttribute("href", "#" + entry.id);
+    var plate = plateFor(entry);
+    if (plate) a.appendChild(plate);
     var title = make("span", "folder__title");
     title.textContent = text(entry.querySelector("h3"));
     a.appendChild(title);
@@ -156,7 +193,7 @@
     var grid = W < NARROW && n > 2;
     var cols = grid ? 2 : n, rows = Math.ceil(n / cols);
     var gap = grid ? 10 : 12;
-    var sw = Math.floor(Math.min(grid ? 180 : 140, (W - (cols - 1) * gap) / cols));
+    var sw = Math.floor(Math.min(grid ? 180 : 150, (W - (cols - 1) * gap) / cols));
 
     /* Writes, then every read, then the writes that depend on them: one
        layout, not one per sheet. data-narrow tightens the sheets (folder.css):
