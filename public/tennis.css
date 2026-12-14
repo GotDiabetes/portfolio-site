@@ -1657,6 +1657,9 @@ body.modal-open { overflow: hidden; }
 @supports (animation-timeline: view()) {
   .about-photo picture { display: block; overflow: hidden; }
   .about-photo picture img { animation: innerDrift linear both; animation-timeline: view(); }
+  /* The drift's 12% zoom grows from the left edge, not the middle: zooming
+     from the middle took 6% off each side and cut the coach in half. */
+  .about-photo picture img { transform-origin: 0 50%; }
   @keyframes innerDrift { from { translate: 0 -5%; scale: 1.12; } to { translate: 0 5%; scale: 1.12; } }
 }
 
