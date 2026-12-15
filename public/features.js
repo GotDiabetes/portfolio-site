@@ -177,6 +177,8 @@
   var fig = document.querySelector(".intro-video[data-video]");
   if (fig && fig.getAttribute("data-video")) {
     var v = fig.querySelector("video");
-    if (v) { v.src = fig.getAttribute("data-video"); fig.hidden = false; }
+    /* The poster waits here too: on the hidden video the browser fetched it
+       for every visitor, though nobody saw it. */
+    if (v) { v.poster = v.getAttribute("data-poster") || ""; v.src = fig.getAttribute("data-video"); fig.hidden = false; }
   }
 })();
