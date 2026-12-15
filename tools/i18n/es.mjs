@@ -783,8 +783,8 @@ export default {
         next: ["¿Enseñas a principiantes?", "¿Mi hijo está seguro contigo?", "¿Cuánto cuestan las clases?"],
       },
       about_chat: {
-        src: "xa5l08",
-        answer: "No es un chat en vivo. Estas respuestas las escribí yo: una IA lee tu pregunta y elige la que corresponde, así que solo dice lo que yo escribí. Tus preguntas se guardan para que yo vea lo que pregunta la gente, quitando antes correos y números de teléfono. Para cualquier otra cosa, escríbeme y te respondo yo directamente.",
+        src: "i7lzfm",
+        answer: "No es un chat en vivo. Estas respuestas las escribí yo: una IA lee tu pregunta y elige la que corresponde, así que solo dice lo que yo escribí. Las preguntas que aún no tienen respuesta se guardan 90 días, quitando antes correos y números de teléfono. Para cualquier otra cosa, escríbeme y te respondo yo directamente.",
         next: ["¿Cuánto cuestan las clases?", "¿Dónde son las clases?", "¿Cómo reservo?"],
       },
       tip_power: {

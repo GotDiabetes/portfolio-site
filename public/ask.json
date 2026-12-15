@@ -542,7 +542,7 @@
     {
       "id": "about_chat",
       "covers": "Whether the visitor is talking to a bot, an AI or a real person, how this chat works, or whether their questions are saved.",
-      "answer": "It's not a live chat. These are answers I wrote myself: an AI reads your question and picks the one that fits, so it only ever says what I've written. Your questions are saved so I can see what people ask, with emails and phone numbers taken out first. For anything else, email me and you'll get me directly.",
+      "answer": "It's not a live chat. These are answers I wrote myself: an AI reads your question and picks the one that fits, so it only ever says what I've written. Questions I have no answer for yet are kept for 90 days, with emails and phone numbers taken out first. For anything else, email me and you'll get me directly.",
       "actions": [
         {
           "type": "email",

@@ -775,8 +775,8 @@ export default {
         next: ["Bạn có dạy người mới không?", "Con tôi học với bạn có an toàn không?", "Học phí bao nhiêu?"],
       },
       about_chat: {
-        src: "xa5l08",
-        answer: "Đây không phải là trò chuyện trực tiếp. Những câu trả lời này do chính tôi viết: một AI đọc câu hỏi của bạn và chọn câu trả lời phù hợp, nên nó chỉ nói những gì tôi đã viết. Câu hỏi của bạn được lưu lại để tôi biết mọi người hỏi gì, sau khi đã xóa email và số điện thoại. Với những điều khác, hãy gửi email và tôi sẽ trả lời bạn trực tiếp.",
+        src: "i7lzfm",
+        answer: "Đây không phải là trò chuyện trực tiếp. Những câu trả lời này do chính tôi viết: một AI đọc câu hỏi của bạn và chọn câu trả lời phù hợp, nên nó chỉ nói những gì tôi đã viết. Những câu hỏi tôi chưa có câu trả lời được lưu 90 ngày, sau khi đã xóa email và số điện thoại. Với những điều khác, hãy gửi email và tôi sẽ trả lời bạn trực tiếp.",
         next: ["Học phí bao nhiêu?", "Học ở đâu?", "Đặt lịch thế nào?"],
       },
       tip_power: {
