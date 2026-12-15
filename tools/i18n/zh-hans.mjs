@@ -522,6 +522,8 @@ export default {
     labels: {
       "Build a package": "搭配课程套餐",
       "Email me": "发邮件给我",
+      "See Alexis's lessons": "查看 Alexis 的课程",
+      "Both coaches": "两位教练",
       "See the lessons": "查看课程",
       "More about me": "更多关于我",
       "Read the reviews": "查看评价",
@@ -757,6 +759,11 @@ export default {
         src: "1l8zqz8",
         answer: "课程卡片下面的套餐计算器可以帮你算：选一种课和每周次数，就能看到一个月多少钱。比如每周一节私教课，4 节共 $320。多久上一次由你决定：课程会根据你的水平和能上场的频率来安排。每节课现场付款，无需预付。",
         next: ["有课程套餐吗？", "哪种课适合我？", "你什么时候有空？"],
+      },
+      alexis: {
+        src: "8j6hg5",
+        answer: "Alexis Sam 加入 Toscana，和我一起教球。Alexis 在 University of the Pacific 打了四年一级联赛（Division I）大学网球，曾获 WCC 每周最佳双打组合（Doubles Team of the Week），并有六年教学经验。她最喜欢双打，所以如果你有搭档，可以先上她的双人课。她在同一片球场上课，课程价格和预约日历都由她自己安排。她的一对一私教每小时 $90，双人课每小时 $120（每人 $60）。在她自己的页面上预约，每种课程都有单独的预约按钮。",
+        next: ["课程多少钱？", "在哪里上课？", "怎么预约？"],
       },
       doubles: {
         src: "2p2ae6",

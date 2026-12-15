@@ -522,6 +522,8 @@ export default {
     labels: {
       "Build a package": "搭配課程方案",
       "Email me": "寄信給我",
+      "See Alexis's lessons": "查看 Alexis 的課程",
+      "Both coaches": "兩位教練",
       "See the lessons": "查看課程",
       "More about me": "更多關於我",
       "Read the reviews": "看看評價",
@@ -757,6 +759,11 @@ export default {
         src: "1l8zqz8",
         answer: "課程卡片下面的方案計算器可以幫你算：選一種課和每週次數，就能看到一個月多少錢。例如每週一堂私人課，4 堂共 $320。多久上一次由你決定：課程會依你的程度和能上場的頻率來安排。每堂課現場付款，不需預付。",
         next: ["有多堂方案嗎？", "哪種課適合我？", "你什麼時候有空？"],
+      },
+      alexis: {
+        src: "8j6hg5",
+        answer: "Alexis Sam 加入 Toscana，和我一起教球。Alexis 在 University of the Pacific 打了四年一級聯賽（Division I）大學網球，曾獲 WCC 每週最佳雙打組合（Doubles Team of the Week），並有六年教學經驗。她最喜歡雙打，所以如果你有搭檔，可以先上她的雙人課。她在同一片球場上課，課程價格和預約行事曆都由她自己安排。她的私人課每小時 $90，雙人課每小時 $120（每人 $60）。在她自己的頁面上預約，每種課程都有單獨的預約按鈕。",
+        next: ["課程多少錢？", "在哪裡上課？", "怎麼預約？"],
       },
       doubles: {
         src: "2p2ae6",

@@ -522,6 +522,8 @@ export default {
     labels: {
       "Build a package": "패키지 만들기",
       "Email me": "이메일 보내기",
+      "See Alexis's lessons": "Alexis의 레슨 보기",
+      "Both coaches": "두 코치 소개",
       "See the lessons": "레슨 보기",
       "More about me": "더 알아보기",
       "Read the reviews": "후기 읽기",
@@ -757,6 +759,11 @@ export default {
         src: "1l8zqz8",
         answer: "레슨 카드 아래의 패키지 만들기에서 계산해 볼 수 있어요. 레슨과 주당 횟수를 고르면 한 달 비용이 보여요. 예를 들어 개인 레슨을 주 1회 하면 4회에 $320이에요. 얼마나 자주 할지는 정하기 나름이에요. 레슨은 실력과 코트에 나올 수 있는 횟수에 맞춰 짜요. 결제는 레슨마다 현장에서 하고, 선결제는 없어요.",
         next: ["패키지가 있나요?", "어떤 레슨이 저에게 맞을까요?", "언제 시간이 돼요?"],
+      },
+      alexis: {
+        src: "8j6hg5",
+        answer: "여자 코치 Alexis Sam이 Toscana에 합류했어요. Alexis는 University of the Pacific에서 4년간 디비전 I 테니스 선수로 뛰며 WCC 금주의 복식 팀(Doubles Team of the Week)에 선정되었고, 6년째 코치로 가르치고 있어요. 복식을 가장 좋아하는 코치라서, 파트너와 함께 친다면 2인 레슨부터 시작해 보세요. 같은 코트에서 가르치며, 레슨비와 예약 일정은 Alexis가 직접 정해요. 개인 레슨은 시간당 $90, 2인 레슨은 시간당 $120(1인당 $60)이에요. 예약은 Alexis의 페이지에서 해요. 레슨마다 예약 버튼이 있어요.",
+        next: ["레슨 비용은 얼마예요?", "레슨은 어디서 해요?", "예약은 어떻게 해요?"],
       },
       doubles: {
         src: "2p2ae6",

@@ -518,6 +518,8 @@ export default {
     labels: {
       "Build a package": "Ghép gói học",
       "Email me": "Gửi email cho tôi",
+      "See Alexis's lessons": "Xem các buổi học của Alexis",
+      "Both coaches": "Cả hai huấn luyện viên",
       "See the lessons": "Xem các lớp học",
       "More about me": "Thêm về tôi",
       "Read the reviews": "Đọc nhận xét",
@@ -753,6 +755,11 @@ export default {
         src: "1l8zqz8",
         answer: "Công cụ ghép gói học bên dưới các thẻ lớp học sẽ tính giúp bạn: chọn loại buổi học và số buổi mỗi tuần, nó sẽ cho thấy chi phí một tháng. Ví dụ, mỗi tuần một buổi kèm riêng là $320 cho 4 buổi. Học thường xuyên đến đâu là do bạn: các buổi học được sắp xếp theo trình độ và số lần bạn có thể ra sân. Trả theo từng buổi, trực tiếp tại sân, không cần trả trước.",
         next: ["Có gói học không?", "Lớp nào hợp với tôi?", "Khi nào bạn rảnh?"],
+      },
+      alexis: {
+        src: "8j6hg5",
+        answer: "Alexis Sam cùng tôi dạy tại Toscana. Alexis đã chơi bốn năm tennis Division I tại University of the Pacific, nơi cô được vinh danh WCC Doubles Team of the Week, và đã huấn luyện sáu năm. Đánh đôi là sở thích của cô, nên nếu bạn chơi cùng một người bạn, hãy bắt đầu với buổi học cho hai người của cô. Cô dạy trên cùng các sân, tự đặt mức giá và có lịch riêng. Buổi học 1-1 của cô là $90 một giờ, buổi học cho hai người là $120 một giờ ($60 mỗi người). Bạn đặt lịch với cô trên trang riêng của cô, mỗi buổi học có nút đặt riêng.",
+        next: ["Học phí bao nhiêu?", "Học ở đâu?", "Đặt lịch thế nào?"],
       },
       doubles: {
         src: "2p2ae6",

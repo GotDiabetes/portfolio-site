@@ -483,6 +483,28 @@
       ]
     },
     {
+      "id": "alexis",
+      "covers": "Alexis Sam, the other coach at Lee Tennis Co.: who she is, whether there is another coach or a woman coach, her background, what her lessons cost, how to book her, or choosing between the two coaches.",
+      "answer": "Alexis Sam joins me at Toscana. Alexis played four years of Division I tennis at the University of the Pacific, where she earned WCC Doubles Team of the Week honors, and she has coached for six years. Doubles is her favorite, so if you play with a partner, start with her lesson for two. She teaches on the same courts, sets her own rates and has her own calendar. Her private lesson is $90 an hour, and her lesson for two is $120 an hour, $60 each. You book her on her own page, where each lesson has its own button.",
+      "actions": [
+        {
+          "type": "link",
+          "href": "/coaches/alexis/",
+          "label": "See Alexis's lessons"
+        },
+        {
+          "type": "link",
+          "href": "/coaches/",
+          "label": "Both coaches"
+        }
+      ],
+      "next": [
+        "How much are lessons?",
+        "Where are lessons?",
+        "How do I book?"
+      ]
+    },
+    {
       "id": "trial",
       "covers": "Trying one lesson first, a trial or intro lesson, or whether the visitor has to commit to several lessons or sign up for a program.",
       "answer": "Yes. Book one lesson and judge for yourself: there's nothing to sign up for or prepay. Booking just holds the time, with no card or deposit, and you pay in person. A 30-minute lesson ($45) is the shortest way to try it.",

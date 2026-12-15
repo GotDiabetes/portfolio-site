@@ -412,6 +412,27 @@
       ]
     },
     {
+      "id": "alexis",
+      "answer": "Alexis Sam 加入 Toscana，和我一起教球。Alexis 在 University of the Pacific 打了四年一级联赛（Division I）大学网球，曾获 WCC 每周最佳双打组合（Doubles Team of the Week），并有六年教学经验。她最喜欢双打，所以如果你有搭档，可以先上她的双人课。她在同一片球场上课，课程价格和预约日历都由她自己安排。她的一对一私教每小时 $90，双人课每小时 $120（每人 $60）。在她自己的页面上预约，每种课程都有单独的预约按钮。",
+      "actions": [
+        {
+          "type": "link",
+          "href": "/coaches/alexis/",
+          "label": "查看 Alexis 的课程"
+        },
+        {
+          "type": "link",
+          "href": "/coaches/",
+          "label": "两位教练"
+        }
+      ],
+      "next": [
+        "课程多少钱？",
+        "在哪里上课？",
+        "怎么预约？"
+      ]
+    },
+    {
       "id": "trial",
       "answer": "可以。上一节课，你自己来判断：不用报名，也不用预付。网上预约只是占个时间，不需要银行卡或定金，现场付款。最短的体验方式是 30 分钟的课（$45）。",
       "actions": [

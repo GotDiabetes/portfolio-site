@@ -526,6 +526,8 @@ export default {
     labels: {
       "Build a package": "Arma tu paquete",
       "Email me": "Escríbeme",
+      "See Alexis's lessons": "Ver las clases de Alexis",
+      "Both coaches": "Los dos entrenadores",
       "See the lessons": "Ver las clases",
       "More about me": "Más sobre mí",
       "Read the reviews": "Leer las opiniones",
@@ -761,6 +763,11 @@ export default {
         src: "1l8zqz8",
         answer: "El armador de paquetes, debajo de las tarjetas de clases, lo calcula: elige una clase y cuántas veces por semana, y te muestra cuánto sale al mes. Por ejemplo, una clase particular a la semana son $320 por 4 clases. La frecuencia la decides tú: las sesiones se adaptan a tu nivel y a cuántas veces puedes jugar. Se paga clase por clase, en persona, sin nada por adelantado.",
         next: ["¿Hay paquetes?", "¿Qué clase me conviene?", "¿Cuándo tienes disponibilidad?"],
+      },
+      alexis: {
+        src: "8j6hg5",
+        answer: "Alexis Sam se une a mí en Toscana. Alexis jugó cuatro años de tenis de División I en la University of the Pacific, donde recibió el reconocimiento WCC Doubles Team of the Week, y lleva seis años como entrenadora. El dobles es su favorito, así que si juegas con pareja, empieza con su clase para dos. Da clases en las mismas canchas, fija sus propias tarifas y tiene su propio calendario. Su clase particular cuesta $90 la hora, y su clase para dos, $120 la hora ($60 cada uno). Para reservar con ella, entra a su página: cada clase tiene su propio botón.",
+        next: ["¿Cuánto cuestan las clases?", "¿Dónde son las clases?", "¿Cómo reservo?"],
       },
       doubles: {
         src: "2p2ae6",

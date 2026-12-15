@@ -412,6 +412,27 @@
       ]
     },
     {
+      "id": "alexis",
+      "answer": "Alexis Sam se une a mí en Toscana. Alexis jugó cuatro años de tenis de División I en la University of the Pacific, donde recibió el reconocimiento WCC Doubles Team of the Week, y lleva seis años como entrenadora. El dobles es su favorito, así que si juegas con pareja, empieza con su clase para dos. Da clases en las mismas canchas, fija sus propias tarifas y tiene su propio calendario. Su clase particular cuesta $90 la hora, y su clase para dos, $120 la hora ($60 cada uno). Para reservar con ella, entra a su página: cada clase tiene su propio botón.",
+      "actions": [
+        {
+          "type": "link",
+          "href": "/coaches/alexis/",
+          "label": "Ver las clases de Alexis"
+        },
+        {
+          "type": "link",
+          "href": "/coaches/",
+          "label": "Los dos entrenadores"
+        }
+      ],
+      "next": [
+        "¿Cuánto cuestan las clases?",
+        "¿Dónde son las clases?",
+        "¿Cómo reservo?"
+      ]
+    },
+    {
       "id": "trial",
       "answer": "Sí. Reserva una clase y juzga tú mismo: no hay que inscribirse ni pagar por adelantado. Reservar solo aparta la hora, sin tarjeta ni depósito, y pagas en persona. Una clase de 30 minutos ($45) es la forma más corta de probar.",
       "actions": [
