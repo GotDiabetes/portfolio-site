@@ -176,7 +176,7 @@
 @media (max-width: 640px) { .spin { grid-template-columns: 1fr; } .spin-racket { justify-self: center; } }
 
 /* --- I4. The photo pile: polaroids, dragged about with a mouse. */
-.photo-strip.is-pile { display: block; position: relative; height: clamp(26rem, 42vw, 36rem); }
+.photo-strip.is-pile { position: relative; height: clamp(26rem, 42vw, 36rem); }
 .photo-strip.is-pile .photo {
   position: absolute; left: var(--pl); top: var(--pt); width: 31%;
   translate: var(--px, 0px) var(--py, 0px); rotate: var(--pr, 0deg);
