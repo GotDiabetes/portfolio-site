@@ -634,8 +634,8 @@ export default {
         next: ["Học phí bao nhiêu?", "Khi nào bạn rảnh?", "Đặt lịch thế nào?"],
       },
       experience: {
-        src: "1jlo3rk",
-        answer: "Tôi làm huấn luyện viên từ năm 2023. Tôi bắt đầu là Junior Pro tại LifeSport Libertyville, sau đó gia nhập Pro Staff của Grip N Rip, chương trình thiếu niên tại Newport Beach Tennis Club. Tôi có chứng chỉ RSPA và đã chơi bốn năm trong đội tuyển varsity của trường trung học.",
+        src: "rg6n3l",
+        answer: "Tôi làm huấn luyện viên từ năm 2023. Tôi bắt đầu là Junior Pro tại LifeSport Libertyville, sau đó gia nhập Pro Staff của Grip N Rip, chương trình thiếu niên tại Newport Beach Tennis Club. Tôi có chứng chỉ RSPA và đã chơi bốn năm trong đội tuyển varsity của trường trung học. Đến nay tôi đã huấn luyện hơn 200 người chơi và dạy hơn 300 buổi học.",
         next: ["Bạn có chứng chỉ không?", "Mọi người nói gì về bạn?", "Bạn dạy những ai?"],
       },
       approach: {

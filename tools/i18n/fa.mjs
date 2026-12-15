@@ -641,8 +641,8 @@ export default {
         next: ["هزینه کلاس‌ها چقدر است؟", "چه زمان‌هایی وقت دارید؟", "چطور وقت رزرو کنم؟"],
       },
       experience: {
-        src: "1jlo3rk",
-        answer: "از سال ۲۰۲۳ مربی‌گری می‌کنم. به‌عنوان Junior Pro در LifeSport Libertyville شروع کردم و بعد به Pro Staff برنامه Grip N Rip پیوستم، برنامه نوجوانان Newport Beach Tennis Club. گواهی RSPA دارم و چهار سال در تیم اصلی (varsity) دبیرستان بازی کردم.",
+        src: "rg6n3l",
+        answer: "از سال ۲۰۲۳ مربی‌گری می‌کنم. به‌عنوان Junior Pro در LifeSport Libertyville شروع کردم و بعد به Pro Staff برنامه Grip N Rip پیوستم، برنامه نوجوانان Newport Beach Tennis Club. گواهی RSPA دارم و چهار سال در تیم اصلی (varsity) دبیرستان بازی کردم. تا امروز به بیش از ۲۰۰ بازیکن آموزش داده‌ام و بیش از ۳۰۰ جلسه کلاس برگزار کرده‌ام.",
         next: ["مدرک مربی‌گری دارید؟", "دیگران درباره شما چه می‌گویند؟", "به چه کسانی آموزش می‌دهید؟"],
       },
       approach: {

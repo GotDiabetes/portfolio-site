@@ -642,8 +642,8 @@ export default {
         next: ["¿Cuánto cuestan las clases?", "¿Cuándo tienes disponibilidad?", "¿Cómo reservo?"],
       },
       experience: {
-        src: "1jlo3rk",
-        answer: "Entreno desde 2023. Empecé como Junior Pro en LifeSport Libertyville y después me uní al Pro Staff de Grip N Rip, el programa juvenil del Newport Beach Tennis Club. Estoy certificado por la RSPA y jugué cuatro años en el equipo varsity de mi preparatoria.",
+        src: "rg6n3l",
+        answer: "Entreno desde 2023. Empecé como Junior Pro en LifeSport Libertyville y después me uní al Pro Staff de Grip N Rip, el programa juvenil del Newport Beach Tennis Club. Estoy certificado por la RSPA y jugué cuatro años en el equipo varsity de mi preparatoria. Hasta ahora he entrenado a más de 200 jugadores y he dado más de 300 clases.",
         next: ["¿Tienes certificación?", "¿Qué dice la gente de ti?", "¿A quién enseñas?"],
       },
       approach: {

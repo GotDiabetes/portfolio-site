@@ -638,8 +638,8 @@ export default {
         next: ["課程多少錢？", "你什麼時候有空？", "怎麼預約？"],
       },
       experience: {
-        src: "1jlo3rk",
-        answer: "我從 2023 年開始教球。最早在 LifeSport Libertyville 擔任 Junior Pro，之後加入 Grip N Rip 的教練團，那是 Newport Beach Tennis Club 的青少年計畫。我是 RSPA 認證教練，在高中校隊打了四年。",
+        src: "rg6n3l",
+        answer: "我從 2023 年開始教球。最早在 LifeSport Libertyville 擔任 Junior Pro，之後加入 Grip N Rip 的教練團，那是 Newport Beach Tennis Club 的青少年計畫。我是 RSPA 認證教練，在高中校隊打了四年。到目前為止，我教過 200 多名球員，上過 300 多堂課。",
         next: ["你有證照嗎？", "別人怎麼評價你？", "你教哪些人？"],
       },
       approach: {

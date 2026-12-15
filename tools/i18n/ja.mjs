@@ -637,8 +637,8 @@ export default {
         next: ["レッスン料はいくらですか？", "空いている時間は？", "予約の方法は？"],
       },
       experience: {
-        src: "1jlo3rk",
-        answer: "2023年からコーチをしています。LifeSport Libertyville でジュニアプロとしてスタートし、その後 Newport Beach Tennis Club のジュニアプログラム、Grip N Rip のプロスタッフに加わりました。RSPA の認定コーチで、高校ではバーシティで4年間プレーしました。",
+        src: "rg6n3l",
+        answer: "2023年からコーチをしています。LifeSport Libertyville でジュニアプロとしてスタートし、その後 Newport Beach Tennis Club のジュニアプログラム、Grip N Rip のプロスタッフに加わりました。RSPA の認定コーチで、高校ではバーシティで4年間プレーしました。これまでに200人以上を指導し、300回以上のレッスンをしてきました。",
         next: ["資格はありますか？", "ほかの人からの評価は？", "誰を教えていますか？"],
       },
       approach: {

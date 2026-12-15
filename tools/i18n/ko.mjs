@@ -638,8 +638,8 @@ export default {
         next: ["레슨 비용은 얼마예요?", "언제 시간이 돼요?", "예약은 어떻게 해요?"],
       },
       experience: {
-        src: "1jlo3rk",
-        answer: "2023년부터 코칭을 해 왔어요. LifeSport Libertyville에서 주니어 프로로 시작했고, 이후 Newport Beach Tennis Club의 주니어 프로그램인 Grip N Rip의 프로 스태프가 되었어요. RSPA 공인 코치이고, 고등학교 대표팀(varsity)에서 4년 동안 뛰었어요.",
+        src: "rg6n3l",
+        answer: "2023년부터 코칭을 해 왔어요. LifeSport Libertyville에서 주니어 프로로 시작했고, 이후 Newport Beach Tennis Club의 주니어 프로그램인 Grip N Rip의 프로 스태프가 되었어요. RSPA 공인 코치이고, 고등학교 대표팀(varsity)에서 4년 동안 뛰었어요. 지금까지 200명 넘게 가르쳤고, 레슨은 300회가 넘어요.",
         next: ["자격증이 있나요?", "다른 사람들은 뭐라고 하나요?", "누구를 가르치나요?"],
       },
       approach: {
