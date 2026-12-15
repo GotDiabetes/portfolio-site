@@ -82,6 +82,9 @@ html {
   scroll-behavior: smooth;
   scrollbar-gutter: stable;
 }
+/* Tabbing back up the page, the browser scrolled just far enough to show
+   the focused control, under the sticky header. */
+:focus-visible { scroll-margin-top: 5rem; }
 
 body {
   margin: 0;

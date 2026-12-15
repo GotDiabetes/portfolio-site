@@ -63,6 +63,9 @@
    lower part (its Book button) before the next one covered it: more.js
    marks it, and it scrolls by normally. */
 .js .lesson-list .lesson.is-tall { position: relative; top: auto; }
+/* And from the keyboard the stacked cards hid every Book button the next
+   card slid over, so while focus is in the list the cards scroll by. */
+.js .lesson-list:has(:focus-visible) .lesson { position: relative; top: auto; }
 
 /* --- I5. The floodlight: a soft white light where the pointer is, on
        the black bands always and on the hero only in the dark. */
