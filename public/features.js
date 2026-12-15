@@ -58,7 +58,7 @@
 
   /* ----------------------------------------- 2. Tip of the week -- */
   var week = document.getElementById("tipWeek");
-  if (week && window.fetch) {
+  var loadTip = function () {
     fetch(folder + "/ask.json", { cache: "default" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       if (!data || !data.topics) return;
       var tips = data.topics.filter(function (t) { return /^tip_/.test(t.id) && t.title && t.answer; });
@@ -78,6 +78,20 @@
       if (link) link.setAttribute("href", link.getAttribute("href").replace(/#.*$/, "") + "#" + tip.id.replace(/^tip_/, "").replace(/_/g, "-"));
       week.hidden = false;
     }).catch(function () {});
+  };
+  /* ask.json is the whole chat, about 75 KB on the wire, for one tip near
+     the foot of the page: it loads once the FAQ under the tip is within a
+     couple of screens, so a visitor who never gets that far never pays for it. */
+  var tipNear = week && week.nextElementSibling;
+  if (week && window.fetch) {
+    if (tipNear && "IntersectionObserver" in window) {
+      var tio = new IntersectionObserver(function (entries) {
+        if (!entries.some(function (en) { return en.isIntersecting; })) return;
+        tio.disconnect();
+        loadTip();
+      }, { rootMargin: "0px 0px 1500px 0px" });
+      tio.observe(tipNear);
+    } else loadTip();
   }
 
   /* -------------------------------------------- 3. The live lines -- */
