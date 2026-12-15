@@ -22,6 +22,7 @@
   <meta name="description"
         content="Tennis lessons in Irvine with Alexis Sam, who played four years of Division I tennis at the University of the Pacific. $90/hour private, $120/hour for two." />
   <link rel="canonical" href="https://leetennisco.com/coaches/alexis/" />
+  <meta name="jev-endpoint" content="https://lee-tennis-jev.leetennis.workers.dev" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:title" content="Alexis Sam, tennis coach in Irvine · Lee Tennis Co." />
@@ -311,5 +312,20 @@
       <p class="footer-links"><a href="/">Private tennis lessons</a><a href="/coaches/">Coaches</a></p>
     </div>
   </footer>
+
+  <!-- A Book press here is counted as the front page counts its own
+       (tennis.js, /hit on the Worker): one number a day on /stats/,
+       nothing about the visitor. -->
+  <script>
+    (function () {
+      var meta = document.querySelector('meta[name="jev-endpoint"]');
+      var base = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8787" : meta ? meta.content.replace(/\/+$/, "") : "";
+      if (!base || !navigator.sendBeacon) return;
+      document.addEventListener("click", function (e) {
+        if (!e.target.closest || !e.target.closest("a[data-cal-slot]")) return;
+        try { navigator.sendBeacon(base + "/hit", JSON.stringify({ event: "book_alexis", page: "en" })); } catch (err) {}
+      });
+    })();
+  </script>
 </body>
 </html>

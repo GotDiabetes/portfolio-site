@@ -779,7 +779,7 @@ function stageForAge(age) {
 /* Only what the page itself sees. clinic_list and gift are counted by
    /signup when a sign-up is really stored, so they can't come in here. */
 const HIT_EVENTS = [
-  "book_private", "book_semi", "book_hitting", "book_other", "booked",
+  "book_private", "book_semi", "book_hitting", "book_other", "booked", "book_alexis",
   "chat_open", "flyer_visit",
 ];
 const PAGES = ["en", ...LANGS];
