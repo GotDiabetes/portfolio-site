@@ -58,9 +58,13 @@
 
   /* ----------------------------------------- 2. Tip of the week -- */
   var week = document.getElementById("tipWeek");
+  var tipNear = week && week.nextElementSibling;
   var loadTip = function () {
     fetch(folder + "/ask.json", { cache: "default" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (data) {
       if (!data || !data.topics) return;
+      /* Only while its place is still below the screen: arriving there, the
+         tip would push down the questions the visitor is reading. */
+      if (tipNear && tipNear.getBoundingClientRect().top < window.innerHeight) return;
       var tips = data.topics.filter(function (t) { return /^tip_/.test(t.id) && t.title && t.answer; });
       if (!tips.length) return;
       /* ISO week number, so the pick changes on Mondays. */
@@ -82,7 +86,6 @@
   /* ask.json is the whole chat, about 75 KB on the wire, for one tip near
      the foot of the page: it loads once the FAQ under the tip is within a
      couple of screens, so a visitor who never gets that far never pays for it. */
-  var tipNear = week && week.nextElementSibling;
   if (week && window.fetch) {
     if (tipNear && "IntersectionObserver" in window) {
       var tio = new IntersectionObserver(function (entries) {
