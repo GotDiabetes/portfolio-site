@@ -762,8 +762,8 @@ export default {
         next: ["Học phí bao nhiêu?", "Học ở đâu?", "Đặt lịch thế nào?"],
       },
       doubles: {
-        src: "2p2ae6",
-        answer: "Có. Tập đánh đôi là tập góc đánh, chặn lưới và vị trí đứng, cho ai chơi giải hoặc đánh đôi vui. Một buổi học đôi cùng bạn đánh cặp rất phù hợp: đánh điểm thật với nhau và tập vị trí đánh đôi, mỗi người $55.",
+        src: "1hay58f",
+        answer: "Có. Tập đánh đôi là tập góc đánh, chặn lưới và vị trí đứng, cho ai chơi giải hoặc đánh đôi vui. Một buổi học đôi cùng bạn đánh cặp rất phù hợp: đánh điểm thật với nhau và tập vị trí đánh đôi, mỗi người $55. Alexis Sam cũng dạy tại Toscana và thích đánh đôi nhất; buổi học cho hai người của cô là $60 mỗi người.",
         next: ["Bạn có thể tìm bạn tập cho tôi không?", "Học phí bao nhiêu?", "Đặt lịch thế nào?"],
       },
       trial: {

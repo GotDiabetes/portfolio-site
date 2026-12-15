@@ -770,8 +770,8 @@ export default {
         next: ["¿Cuánto cuestan las clases?", "¿Dónde son las clases?", "¿Cómo reservo?"],
       },
       doubles: {
-        src: "2p2ae6",
-        answer: "Sí. En dobles trabajamos ángulos, cruces en la red y dónde pararte, para quien juega dobles en liga o con amigos. Una clase semiprivada con tu pareja funciona muy bien: puntos en vivo entre ustedes y posiciones de dobles, a $55 cada uno.",
+        src: "1hay58f",
+        answer: "Sí. En dobles trabajamos ángulos, cruces en la red y dónde pararte, para quien juega dobles en liga o con amigos. Una clase semiprivada con tu pareja funciona muy bien: puntos en vivo entre ustedes y posiciones de dobles, a $55 cada uno. Alexis Sam también da clases en Toscana y el dobles es su favorito; su clase para dos sale a $60 cada uno.",
         next: ["¿Me puedes buscar un compañero?", "¿Cuánto cuestan las clases?", "¿Cómo reservo?"],
       },
       trial: {

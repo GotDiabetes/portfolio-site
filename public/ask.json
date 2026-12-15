@@ -469,11 +469,16 @@
     {
       "id": "doubles",
       "covers": "Doubles lessons: whether Isaac teaches doubles, or learning or improving doubles with a partner in a lesson, for league or social players.",
-      "answer": "Yes. Doubles work is angles, poaching and where to stand, for anyone playing league or social doubles. A semi-private lesson with your partner fits well: live points against each other plus doubles positioning, at $55 each.",
+      "answer": "Yes. Doubles work is angles, poaching and where to stand, for anyone playing league or social doubles. A semi-private lesson with your partner fits well: live points against each other plus doubles positioning, at $55 each. Alexis Sam also teaches at Toscana, and doubles is her favorite; her lesson for two is $60 each.",
       "actions": [
         {
           "type": "book",
           "lesson": "semi"
+        },
+        {
+          "type": "link",
+          "href": "/coaches/alexis/",
+          "label": "See Alexis's lessons"
         }
       ],
       "next": [

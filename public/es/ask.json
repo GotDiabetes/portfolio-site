@@ -398,11 +398,16 @@
     },
     {
       "id": "doubles",
-      "answer": "Sí. En dobles trabajamos ángulos, cruces en la red y dónde pararte, para quien juega dobles en liga o con amigos. Una clase semiprivada con tu pareja funciona muy bien: puntos en vivo entre ustedes y posiciones de dobles, a $55 cada uno.",
+      "answer": "Sí. En dobles trabajamos ángulos, cruces en la red y dónde pararte, para quien juega dobles en liga o con amigos. Una clase semiprivada con tu pareja funciona muy bien: puntos en vivo entre ustedes y posiciones de dobles, a $55 cada uno. Alexis Sam también da clases en Toscana y el dobles es su favorito; su clase para dos sale a $60 cada uno.",
       "actions": [
         {
           "type": "book",
           "lesson": "semi"
+        },
+        {
+          "type": "link",
+          "href": "/coaches/alexis/",
+          "label": "Ver las clases de Alexis"
         }
       ],
       "next": [
