@@ -390,9 +390,11 @@
   function actionEl(a) {
     var el;
     if (a.type === "book") {
-      /* "half": the 30-minute lesson's button, in the private card's small card. */
-      var src = a.lesson === "half"
-        ? document.querySelector('.lesson[data-lesson="private"] .lesson-sub .btn')
+      /* "half" and "half_semi": the 30-minute lesson's button, in the small
+         card under the private or the semi-private lesson. */
+      var half = { half: "private", half_semi: "semi" }[a.lesson];
+      var src = half
+        ? document.querySelector('.lesson[data-lesson="' + half + '"] .lesson-sub .btn')
         : document.querySelector('.lesson[data-lesson="' + a.lesson + '"] .lesson-actions .btn');
       if (!src) return null;
       el = src.cloneNode(true);

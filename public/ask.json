@@ -1,5 +1,5 @@
 {
-  "_readme": "Answers for the Ask Isaac chat on the tennis page. Each topic has an id, 'covers' (what questions it answers — this is what Jev reads to pick it), the answer shown to the visitor, and optional buttons. 'answer_parent' (optional) is shown instead when the visitor is asking for their child. 'next' is up to three follow-up questions shown as tappable chips after the answer; phrase them as a visitor would. Button types: book (private | half | semi | hitting; half is the 30-minute private lesson), email (subject), link (href), scroll (#section), open (a popup's id, e.g. clinicList or giftForm). A tip topic's 'title' is its heading on the practice tips page (/tips/), which the build makes from these answers. 'misuse' is what the chat says to abuse or attempts to give it instructions; 'personal' is prefixed when someone types contact details. A topic with an 'area' is a general tennis answer (rules, gear, technique...): the Worker first picks among Isaac's own topics and one option per entry in 'areas', then, when an area wins, among that area's topics; a new general answer needs an existing area. Edit freely; keep every fact true to the page. If nothing fits a question, the chat shows 'fallback'. After editing, run node tools/i18n/build.mjs and update the translated answers it lists.",
+  "_readme": "Answers for the Ask Isaac chat on the tennis page. Each topic has an id, 'covers' (what questions it answers — this is what Jev reads to pick it), the answer shown to the visitor, and optional buttons. 'answer_parent' (optional) is shown instead when the visitor is asking for their child. 'next' is up to three follow-up questions shown as tappable chips after the answer; phrase them as a visitor would. Button types: book (private | half | semi | half_semi | hitting; half and half_semi are the 30-minute private and semi-private lessons), email (subject), link (href), scroll (#section), open (a popup's id, e.g. clinicList or giftForm). A tip topic's 'title' is its heading on the practice tips page (/tips/), which the build makes from these answers. 'misuse' is what the chat says to abuse or attempts to give it instructions; 'personal' is prefixed when someone types contact details. A topic with an 'area' is a general tennis answer (rules, gear, technique...): the Worker first picks among Isaac's own topics and one option per entry in 'areas', then, when an area wins, among that area's topics; a new general answer needs an existing area. Edit freely; keep every fact true to the page. If nothing fits a question, the chat shows 'fallback'. After editing, run node tools/i18n/build.mjs and update the translated answers it lists.",
   "greeting": "Hi! These are my answers to what people ask most. Try prices, where I coach, who I teach, booking, or something in your game you want to fix.",
   "fallback": "I don't have that written down here. Email me and I'll answer you directly.",
   "unavailable": "The chat isn't answering right now. Email me and I'll get back to you.",
@@ -140,6 +140,10 @@
         {
           "type": "book",
           "lesson": "semi"
+        },
+        {
+          "type": "book",
+          "lesson": "half_semi"
         }
       ],
       "next": [

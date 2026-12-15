@@ -91,6 +91,10 @@
         {
           "type": "book",
           "lesson": "semi"
+        },
+        {
+          "type": "book",
+          "lesson": "half_semi"
         }
       ],
       "next": [
