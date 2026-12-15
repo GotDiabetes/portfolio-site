@@ -16,15 +16,19 @@
 .band-cover {
   position: absolute; inset: 0; z-index: 3; pointer-events: none;
   background: var(--bg, #fff);
+  container-type: inline-size;   /* the cord travels in cqw, the cover's width */
   clip-path: polygon(-16% 0, 100% 0, 100% 100%, -32% 100%);
 }
 .band-cover .band-cord {
-  position: absolute; top: -16%; height: 132%; width: 3px; inset-inline-start: -16%;
+  position: absolute; top: -16%; height: 132%; width: 3px; left: -16%;
   background: #d9ef3f; transform: rotate(-9deg); transform-origin: 50% 0;
 }
 .is-sweeping > .band-cover { animation: bandCover .95s cubic-bezier(.77, 0, .18, 1) forwards; }
 .is-sweeping > .band-cover .band-cord { animation: bandCord .95s cubic-bezier(.77, 0, .18, 1) forwards; }
 @keyframes bandCover { from { clip-path: polygon(-16% 0, 100% 0, 100% 100%, -32% 100%); } to { clip-path: polygon(116% 0, 100% 0, 100% 100%, 100% 100%); } }
-@keyframes bandCord { from { inset-inline-start: -16%; opacity: 1; } 92% { opacity: 1; } to { inset-inline-start: 112%; opacity: 0; } }
+/* Moved by translate, not by its left edge: an animated edge is a layout
+   shift on every frame. Physical left, since the cover is mirrored for
+   right-to-left pages and the cord must cross with its edge. */
+@keyframes bandCord { from { translate: 0; opacity: 1; } 92% { opacity: 1; } to { translate: 128cqw; opacity: 0; } }
 .has-swept > .band-cover { display: none; }
 :root[dir="rtl"] .band-cover { transform: scaleX(-1); }
