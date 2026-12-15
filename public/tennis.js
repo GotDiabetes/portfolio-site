@@ -275,6 +275,10 @@
       var open = nav.classList.toggle("is-open");
       toggle.setAttribute("aria-expanded", String(open));
       toggle.setAttribute("aria-label", open ? (T.menuClose || "Close menu") : (T.menuOpen || "Open menu"));
+      /* The links come before this button in the page, so Tab from it went
+         on into the page and left the open menu behind. */
+      var first = open && nav.querySelector("a");
+      if (first) { try { first.focus({ preventScroll: true }); } catch (err) { first.focus(); } }
     });
     nav.addEventListener("click", function (e) { if (e.target.closest("a")) closeMenu(); });
     /* A tap anywhere outside the menu and its toggle closes it, the way every
