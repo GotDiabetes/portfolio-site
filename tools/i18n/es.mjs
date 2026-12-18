@@ -158,6 +158,7 @@ export default {
     [`Open the tips page`, `Abrir la página de consejos`],
     [`Switch dark mode`, `Cambiar el modo oscuro`],
     [`Show this list`, `Mostrar esta lista`],
+    [`Turn off these shortcuts`, `Desactivar estos atajos`],
     [`>Close<`, `>Cerrar<`],
     [`Who serves?`, `¿Quién saca?`],
     [`Spin the racket. Up or down, the way it lands on court.`, `Gira la raqueta. Arriba o abajo, como se hace en la cancha.`],

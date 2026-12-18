@@ -62,9 +62,22 @@
      prices stay as they are, like the page's own. */
   function num(n) { try { return new Intl.NumberFormat(locale).format(n); } catch (e) { return String(n); } }
 
-  /* ------------------------------------------ U3. Keyboard shortcuts -- */
+  /* ------------------------------------------ U3. Keyboard shortcuts --
+     One-key shortcuts can fire from speech input or a stray key, so the
+     list has a switch that turns them off, remembered on every page. Esc
+     is the popup's own and stays. */
+  var KEYS = "leeKeys";
+  var keysOff = false;
+  try { keysOff = localStorage.getItem(KEYS) === "off"; } catch (e) {}
+  each(document.querySelectorAll("[data-keys-off]"), function (box) {
+    box.checked = keysOff;
+    box.addEventListener("change", function () {
+      keysOff = box.checked;
+      try { localStorage.setItem(KEYS, keysOff ? "off" : "on"); } catch (e) {}
+    });
+  });
   document.addEventListener("keydown", function (e) {
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
+    if (keysOff || e.defaultPrevented || e.metaKey || e.ctrlKey || e.altKey) return;
     var t = e.target;
     if (t && t.closest && t.closest("input, textarea, select, [contenteditable]")) return;
     /* Nothing over an open popup (the list would stack on it), and a held

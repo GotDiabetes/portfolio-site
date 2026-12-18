@@ -155,6 +155,7 @@ export default {
     [`Open the tips page`, `باز کردن صفحهٔ نکته‌ها`],
     [`Switch dark mode`, `تغییر حالت تاریک`],
     [`Show this list`, `نمایش این فهرست`],
+    [`Turn off these shortcuts`, `خاموش کردن این میان‌برها`],
     [`>Close<`, `>بستن<`],
     [`Who serves?`, `چه کسی سرویس می‌زند؟`],
     [`Spin the racket. Up or down, the way it lands on court.`, `راکت را بچرخانید. بالا یا پایین، همان‌طور که در زمین انجام می‌شود.`],

@@ -152,6 +152,7 @@ export default {
     [`Open the tips page`, `팁 페이지 열기`],
     [`Switch dark mode`, `다크 모드 전환`],
     [`Show this list`, `이 목록 보기`],
+    [`Turn off these shortcuts`, `이 단축키 끄기`],
     [`>Close<`, `>닫기<`],
     [`Who serves?`, `누가 서브할까요?`],
     [`Spin the racket. Up or down, the way it lands on court.`, `라켓을 돌려 보세요. 코트에서 하듯 업 또는 다운.`],

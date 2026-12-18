@@ -151,6 +151,7 @@ export default {
     [`Open the tips page`, `Mở trang mẹo tập`],
     [`Switch dark mode`, `Đổi chế độ tối`],
     [`Show this list`, `Hiện danh sách này`],
+    [`Turn off these shortcuts`, `Tắt các phím tắt này`],
     [`>Close<`, `>Đóng<`],
     [`Who serves?`, `Ai giao bóng?`],
     [`Spin the racket. Up or down, the way it lands on court.`, `Xoay vợt đi. Lên hay xuống, như trên sân.`],

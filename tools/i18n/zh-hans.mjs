@@ -152,6 +152,7 @@ export default {
     [`Open the tips page`, `打开练习技巧页面`],
     [`Switch dark mode`, `切换深色模式`],
     [`Show this list`, `显示此列表`],
+    [`Turn off these shortcuts`, `关闭这些快捷键`],
     [`>Close<`, `>关闭<`],
     [`Who serves?`, `谁先发球？`],
     [`Spin the racket. Up or down, the way it lands on court.`, `转一下球拍。朝上还是朝下，就像在球场上那样。`],

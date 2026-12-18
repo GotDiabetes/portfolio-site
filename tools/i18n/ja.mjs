@@ -151,6 +151,7 @@ export default {
     [`Open the tips page`, `ヒントのページを開く`],
     [`Switch dark mode`, `ダークモードを切り替える`],
     [`Show this list`, `この一覧を表示する`],
+    [`Turn off these shortcuts`, `これらのショートカットをオフにする`],
     [`>Close<`, `>閉じる<`],
     [`Who serves?`, `どちらがサーブ？`],
     [`Spin the racket. Up or down, the way it lands on court.`, `ラケットを回してください。コートでやるように、アップかダウンか。`],
