@@ -780,7 +780,7 @@ function stageForAge(age) {
    /signup when a sign-up is really stored, so they can't come in here. */
 const HIT_EVENTS = [
   "book_private", "book_semi", "book_hitting", "book_other", "booked", "book_alexis",
-  "chat_open", "flyer_visit",
+  "chat_open", "flyer_visit", "flyer_alexis",
 ];
 const PAGES = ["en", ...LANGS];
 const KEEP_DAYS = 90;

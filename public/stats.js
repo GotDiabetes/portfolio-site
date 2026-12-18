@@ -37,6 +37,7 @@
     ["mail_failed", "Sign-ups Resend failed to email (still listed below)"],
     ["mail_skipped", "Sign-ups not emailed: over the daily cap (still listed below)"],
     ["flyer_visit", "Came from the flyer's QR code"],
+    ["flyer_alexis", "Came from Alexis's flyer QR code"],
   ];
   var PAGES = { en: "English", es: "Spanish", ko: "Korean", "zh-hans": "Chinese (S)", "zh-hant": "Chinese (T)", ja: "Japanese", vi: "Vietnamese", fa: "Persian" };
 

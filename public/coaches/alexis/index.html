@@ -315,16 +315,27 @@
 
   <!-- A Book press here is counted as the front page counts its own
        (tennis.js, /hit on the Worker): one number a day on /stats/,
-       nothing about the visitor. -->
+       nothing about the visitor. So is a visit from her flyer's QR code
+       (?from=flyer), once, then taken out of the address so a shared
+       link doesn't count again. -->
   <script>
     (function () {
       var meta = document.querySelector('meta[name="jev-endpoint"]');
       var base = /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://localhost:8787" : meta ? meta.content.replace(/\/+$/, "") : "";
       if (!base || !navigator.sendBeacon) return;
+      function hit(event) {
+        try { navigator.sendBeacon(base + "/hit", JSON.stringify({ event: event, page: "en" })); } catch (err) {}
+      }
       document.addEventListener("click", function (e) {
-        if (!e.target.closest || !e.target.closest("a[data-cal-slot]")) return;
-        try { navigator.sendBeacon(base + "/hit", JSON.stringify({ event: "book_alexis", page: "en" })); } catch (err) {}
+        if (e.target.closest && e.target.closest("a[data-cal-slot]")) hit("book_alexis");
       });
+      if (/[?&]from=flyer\b/.test(location.search)) {
+        hit("flyer_alexis");
+        if (window.history && history.replaceState) {
+          var rest = location.search.replace(/[?&]from=flyer\b/, "").replace(/^&/, "?");
+          history.replaceState(null, "", location.pathname + (rest === "?" ? "" : rest) + location.hash);
+        }
+      }
     })();
   </script>
 </body>
