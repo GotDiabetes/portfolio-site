@@ -151,8 +151,7 @@
     var form = done.parentNode.querySelector("form");
     if (!form) return;
     form.reset();
-    var err = form.querySelector(".form-error");
-    if (err) err.hidden = true;
+    if (form.querySelector(".form-error")) clearError(form);
     var button = form.querySelector("button[type=submit]");
     if (button) button.disabled = false;
   }
@@ -506,20 +505,19 @@
       "weekday-afternoon": "weekday afternoons", "weekday-evening": "weekday evenings",
       "weekend-morning": "weekend mornings", "weekend-afternoon": "weekend afternoons",
     };
-    var clinicError = clinicForm.querySelector(".form-error");
-    var levelMsg = clinicError.textContent;
+    var levelMsg = clinicForm.querySelector(".form-error").textContent;
     var levelField = clinicForm.querySelector("select[name=level]");
-    levelField.addEventListener("change", function () { clinicError.hidden = true; });
+    levelField.addEventListener("change", function () { clearError(clinicForm); });
 
     clinicForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var level = levelField.value;
       if (!LEVELS[level]) {
-        showError(clinicForm, levelMsg);
+        showError(clinicForm, levelMsg, levelField);
         levelField.focus();
         return;
       }
-      clinicError.hidden = true;
+      clearError(clinicForm);
       var who = whoFields(clinicForm);
       if (!who) return;
       var group = clinicForm.querySelector("input[name=group]:checked");
@@ -542,18 +540,48 @@
      answers go to the Worker as one English text; the form gives way to
      its thank-you. If the Worker can't be reached the submit button turns
      into the email hand-off: Gmail's compose window on a desktop, the
-     phone's own mail app elsewhere. */
-  function showError(form, text) {
+     phone's own mail app elsewhere.
+
+     A missing answer is told where it is, as on the coach application
+     (coach.js): the note moves to just under its field, which is marked
+     invalid and described by it. A phone that scrolls up to the field
+     shows why, and a screen reader reads the note with the field. A failed
+     send, and any fix, puts the note back above the button. */
+  function showError(form, text, field) {
+    clearError(form);
     var el = form.querySelector(".form-error");
     el.textContent = text;
     el.hidden = false;
+    if (!field) return;
+    var target = field.type === "radio" ? field.closest("fieldset") : field;
+    if (!el.id) el.id = form.id + "Error";
+    target.setAttribute("aria-invalid", "true");
+    target.setAttribute("aria-describedby", el.id);
+    form.__marked = target;
+    if (target.tagName === "FIELDSET") target.appendChild(el);
+    else field.closest(".field").after(el);
   }
+  function clearError(form) {
+    var el = form.querySelector(".form-error");
+    el.hidden = true;
+    var target = form.__marked;
+    if (!target) return;
+    target.removeAttribute("aria-invalid");
+    target.removeAttribute("aria-describedby");
+    form.__marked = null;
+    form.querySelector(".actions").before(el);
+  }
+  document.addEventListener("input", function (e) {
+    var form = e.target.form;
+    if (form && form.__marked) clearError(form);
+  });
   function whoFields(form) {
     var name = form.elements.name.value.replace(/\s+/g, " ").trim();
     var contact = form.elements.contact.value.replace(/\s+/g, " ").trim();
     if (name && (/@/.test(contact) || (contact.match(/\d/g) || []).length >= 7)) return { name: name, contact: contact };
-    showError(form, T.formWho || "Add your name and an email or phone number, so I can reach you.");
-    form.elements[name ? "contact" : "name"].focus();
+    var field = form.elements[name ? "contact" : "name"];
+    showError(form, T.formWho || "Add your name and an email or phone number, so I can reach you.", field);
+    field.focus();
     return null;
   }
   function submitForm(form, kind, who, subject, lines) {
@@ -618,19 +646,19 @@
       private1: "One private lesson ($80)", private5: "5 private lessons ($375)",
       private10: "10 private lessons ($700)", hitting1: "One hitting session ($45)",
     };
-    var giftError = giftForm.querySelector(".form-error");
-    giftForm.addEventListener("change", function () { giftError.hidden = true; });
+    giftForm.addEventListener("change", function () { clearError(giftForm); });
 
-    var giftMsg = giftError.textContent;
+    var giftMsg = giftForm.querySelector(".form-error").textContent;
     giftForm.addEventListener("submit", function (e) {
       e.preventDefault();
       var picked = giftForm.querySelector("input[name=gift]:checked");
       if (!picked || !GIFTS[picked.value]) {
-        showError(giftForm, giftMsg);
-        giftForm.querySelector("input[name=gift]").focus();
+        var first = giftForm.querySelector("input[name=gift]");
+        showError(giftForm, giftMsg, first);
+        first.focus();
         return;
       }
-      giftError.hidden = true;
+      clearError(giftForm);
       var who = whoFields(giftForm);
       if (!who) return;
       var field = function (name) { return giftForm.elements[name].value.replace(/\s+/g, " ").trim(); };

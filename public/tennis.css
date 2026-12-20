@@ -917,6 +917,9 @@ body:has(> .ask:not([hidden])) .footer { padding-bottom: calc(4.5rem + env(safe-
 .clinic-form .actions { margin-top: .2rem; }
 .form-error { margin: 0; font-size: .875rem; font-weight: 600; color: var(--text); }
 .form-error[hidden] { display: none; }
+/* A note about one field sits just under it, at the field's own gap
+   (tennis.js moves it there), not a full row away. */
+.clinic-form .field + .form-error { margin-top: -.65rem; }
 .form-note { margin: 0; font-size: .8125rem; color: var(--muted); }
 
 /* ------------------------------------------- Gift line, review request --
