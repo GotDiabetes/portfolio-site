@@ -1,9 +1,10 @@
 /* ============================================================================
-   The server half of the tennis page. Ten routes (ROUTES, below):
+   The server half of the tennis page. Eleven routes (ROUTES, below):
      POST /match            the lesson matcher ("Not sure which fits?"), Jev
      POST /ask              the Ask Isaac chat (further down), Jev
      POST /drills/describe  Isaac's drill library places a student, Jev
      GET  /slots            the next open lesson on Cal.com (the hero's line)
+     GET  /slots/alexis     the same for Alexis Sam's calendar
      GET  /court            the court's weather and daylight today
      POST /hit              page events for Isaac's numbers
      POST /signup           the clinic list, gift requests and coach applications
@@ -180,6 +181,7 @@ const ROUTES = {
   "/stats": { method: "GET", limit: "STATS", run: stats },
   "/drills/describe": { method: "POST", limit: "PER_VISITOR", jev: true, run: describeStudent },
   "/slots": { method: "GET", limit: "HITS", cache: 300, run: slots },
+  "/slots/alexis": { method: "GET", limit: "HITS", cache: 300, run: slotsAlexis },
   "/court": { method: "GET", limit: "HITS", cache: 1800, run: court },
   "/signup": { method: "POST", limit: "SIGNUPS", run: signup },
   "/likes": { method: ["GET", "POST"], limit: "HITS", run: likes },
@@ -271,21 +273,27 @@ async function match(body, env, later) {
      The next open private lesson on Isaac's Cal.com calendar and how many
      hour lessons still fit in the next seven days (the booking page's own
      public availability feed; nothing private in it). Kept five minutes.
+   GET /slots/alexis → the same two numbers for Alexis Sam's calendar, so
+     her page and her card can say when she is next free.
    GET /court → { "days": [{ "date": "2026-10-11", "hi": 70, "rain": 68 }, …] }
      Four days of the forecast at the court (Open-Meteo, no key): the
      day's high in °F and the chance of rain in %. Kept thirty minutes.
    ---------------------------------------------------------------------- */
 const CAL_USER = "isaac-lee-hlkghj", CAL_EVENT = "60-min-private-lesson", CAL_TZ = "America/Los_Angeles";
+const CAL_USER_ALEXIS = "alexis-sam";   // her event has the same slug
 const COURT_LAT = 33.69, COURT_LON = -117.79;
 const SLOTS_TTL_MS = 5 * 60 * 1000, COURT_TTL_MS = 30 * 60 * 1000;
 const LESSON_MS = 60 * 60 * 1000;   // CAL_EVENT's length
 
-async function slots() {
-  const hit = cache.get("live:slots");
+function slots() { return openTimes(CAL_USER, "live:slots"); }
+function slotsAlexis() { return openTimes(CAL_USER_ALEXIS, "live:slots:alexis"); }
+
+async function openTimes(user, key) {
+  const hit = cache.get(key);
   if (hit && hit.at > Date.now() - SLOTS_TTL_MS) return hit.data;
   const now = Date.now();
   const day = (t) => new Date(t).toISOString().slice(0, 10);
-  const url = `https://api.cal.com/v2/slots?eventTypeSlug=${CAL_EVENT}&username=${CAL_USER}&start=${day(now)}&end=${day(now + 9 * 864e5)}&timeZone=${encodeURIComponent(CAL_TZ)}`;
+  const url = `https://api.cal.com/v2/slots?eventTypeSlug=${CAL_EVENT}&username=${user}&start=${day(now)}&end=${day(now + 9 * 864e5)}&timeZone=${encodeURIComponent(CAL_TZ)}`;
   const r = await fetch(url, { headers: { "cal-api-version": "2024-09-04", "Accept": "application/json" } });
   if (!r.ok) return { status: 503, error: "unavailable" };
   const j = await r.json();
@@ -301,7 +309,7 @@ async function slots() {
     if (t >= free) { week++; free = t + LESSON_MS; }
   }
   const data = { next: starts[0] || null, week };
-  cache.set("live:slots", { at: now, data });
+  cache.set(key, { at: now, data });
   return data;
 }
 

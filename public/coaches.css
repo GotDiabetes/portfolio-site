@@ -219,6 +219,18 @@ html.js:not(.reveal-on) .coach-intro-photo.fade-img picture { animation: revealF
   .coach-counts b { font-size: 1.85rem; }
 }
 
+/* --- When the coach is next free (coaches.js), as the front page's hero
+   says it: the same line as features.css's, which these pages don't load. */
+.live-line {
+  display: flex; align-items: center; gap: .55rem;
+  margin: .4rem 0 0; font-size: .875rem; color: var(--muted);
+}
+.live-line[hidden] { display: none; }
+.live-line::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #d9ef3f; }
+.hero-note + .live-line { margin-top: .75rem; }
+/* On a phone the line wraps: the dot stays beside its first row. */
+.live-line[data-next-open]::before { align-self: flex-start; margin-top: calc(.825em - 4px); }
+
 /* The header with six links: Spanish has the longest labels, and with
    "Equipo" added the row ran about 27px past its padding at every desktop
    width (the row never grows past 1,060px). A tighter row keeps it in. */
