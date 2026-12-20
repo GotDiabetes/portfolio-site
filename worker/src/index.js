@@ -269,8 +269,8 @@ async function match(body, env, later) {
 
    GET /slots → { "next": "2026-10-12T19:00:00.000-07:00", "week": 14 }
      The next open private lesson on Isaac's Cal.com calendar and how many
-     hours are open in the next seven days (the booking page's own public
-     availability feed; nothing private in it). Kept five minutes.
+     hour lessons still fit in the next seven days (the booking page's own
+     public availability feed; nothing private in it). Kept five minutes.
    GET /court → { "days": [{ "date": "2026-10-11", "hi": 70, "rain": 68 }, …] }
      Four days of the forecast at the court (Open-Meteo, no key): the
      day's high in °F and the chance of rain in %. Kept thirty minutes.
@@ -278,6 +278,7 @@ async function match(body, env, later) {
 const CAL_USER = "isaac-lee-hlkghj", CAL_EVENT = "60-min-private-lesson", CAL_TZ = "America/Los_Angeles";
 const COURT_LAT = 33.69, COURT_LON = -117.79;
 const SLOTS_TTL_MS = 5 * 60 * 1000, COURT_TTL_MS = 30 * 60 * 1000;
+const LESSON_MS = 60 * 60 * 1000;   // CAL_EVENT's length
 
 async function slots() {
   const hit = cache.get("live:slots");
@@ -290,7 +291,16 @@ async function slots() {
   const j = await r.json();
   const starts = Object.values((j && j.data) || {}).flat().map((s) => s && s.start).filter(Boolean)
     .filter((s) => new Date(s).getTime() > now).sort();
-  const data = { next: starts[0] || null, week: starts.filter((s) => new Date(s).getTime() < now + 7 * 864e5).length };
+  /* The calendar offers a start every half hour, so the starts overlap:
+     an open 9:30 to 5 is sixteen starts and seven lessons. Count the hour
+     lessons that fit one after another, which is what "open hours" says. */
+  let week = 0, free = 0;
+  for (const s of starts) {
+    const t = new Date(s).getTime();
+    if (t >= now + 7 * 864e5) break;
+    if (t >= free) { week++; free = t + LESSON_MS; }
+  }
+  const data = { next: starts[0] || null, week };
   cache.set("live:slots", { at: now, data });
   return data;
 }
