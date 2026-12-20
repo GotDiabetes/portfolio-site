@@ -99,7 +99,10 @@
 
   /* -------------------------------------------- 3. The live lines -- */
   var nextEl = document.getElementById("nextOpen"), courtEl = document.getElementById("courtDay");
-  if (base && window.fetch && (nextEl || courtEl)) {
+  /* A coach's own line elsewhere on the page names its feed (Alexis's
+     section: /slots/alexis). */
+  var nextOthers = document.querySelectorAll("[data-next-open]");
+  if (base && window.fetch && (nextEl || courtEl || nextOthers.length)) {
     var locale = root.getAttribute("lang") || "en";
     /* Counts and temperatures in the page's own digits (Persian writes ۳۵,
        not 35), like the times beside them. */
@@ -107,7 +110,7 @@
     var get = function (path) {
       return fetch(base + path, { headers: { "Accept": "application/json" } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     };
-    if (nextEl) get("/slots").then(function (s) {
+    var showNext = function (el, path) { get(path).then(function (s) {
       if (!s || !s.next) return;
       var when;
       try {
@@ -116,9 +119,11 @@
       var text = fill(W.nextOpen, { when: when.replace(/:00(?=\s?[AP]M|\s?[ap]m)/, "") });
       if (s.week > 1) text += " · " + fill(W.openHours, { n: num(s.week) });
       else if (s.week === 1) text += " · " + W.openHour;
-      nextEl.textContent = text;
-      nextEl.hidden = false;
-    });
+      el.textContent = text;
+      el.hidden = false;
+    }); };
+    if (nextEl) showNext(nextEl, "/slots");
+    Array.prototype.forEach.call(nextOthers, function (el) { showNext(el, el.getAttribute("data-next-open")); });
     var courtP = get("/court");
     window.leeCourt = courtP;          // more.js reads the sun from the same answer
     if (courtEl) courtP.then(function (c) {
