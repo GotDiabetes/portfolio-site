@@ -227,7 +227,7 @@ html.js:not(.reveal-on) .coach-intro-photo.fade-img picture { animation: revealF
 }
 .live-line[hidden] { display: none; }
 .live-line::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #d9ef3f; }
-.hero-note + .live-line { margin-top: .75rem; }
+.hero-note + .live-line, .coach-actions + .live-line { margin-top: .75rem; }
 /* On a phone the line wraps: the dot stays beside its first row. */
 .live-line[data-next-open]::before { align-self: flex-start; margin-top: calc(.825em - 4px); }
 
