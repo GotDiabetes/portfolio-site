@@ -318,7 +318,10 @@
        (tennis.js, /hit on the Worker): one number a day on /stats/,
        nothing about the visitor. So is a visit from her flyer's QR code
        (?from=flyer), once, then taken out of the address so a shared
-       link doesn't count again. -->
+       link doesn't count again. And so is a visit to the page itself,
+       once per tab however often it is reloaded: her ads send people here
+       to book, so visits beside Book presses say whether the ad or the
+       page is losing them. -->
   <script>
     (function () {
       var meta = document.querySelector('meta[name="jev-endpoint"]');
@@ -330,6 +333,9 @@
       document.addEventListener("click", function (e) {
         if (e.target.closest && e.target.closest("a[data-cal-slot]")) hit("book_alexis");
       });
+      try {
+        if (!sessionStorage.getItem("leeSeenAlexis")) { sessionStorage.setItem("leeSeenAlexis", "1"); hit("visit_alexis"); }
+      } catch (err) {}
       if (/[?&]from=flyer\b/.test(location.search)) {
         hit("flyer_alexis");
         if (window.history && history.replaceState) {

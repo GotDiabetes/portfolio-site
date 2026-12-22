@@ -23,6 +23,7 @@
     ["book_semi", "Pressed Book: semi-private"],
     ["book_hitting", "Pressed Book: hitting session"],
     ["book_other", "Pressed Book: other"],
+    ["visit_alexis", "Visited Alexis's page"],
     ["book_alexis", "Pressed Book on Alexis's page"],
     ["booked", "Finished a booking"],
     ["match", "Lesson matcher: found a lesson"],
