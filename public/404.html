@@ -38,6 +38,9 @@
         var m = /[?&]path=([^&]*)/.exec(location.search);
         if (m) { try { path = decodeURIComponent(m[1]); } catch (e) {} }
       }
+      /* Alexis's short address typed with a capital (/Alexis) lands here,
+         since addresses on GitHub Pages are case-sensitive: send it on. */
+      if (/^\/(coaches\/)?alexis\/?$/i.test(path) && path !== "/coaches/alexis/") { location.replace("/coaches/alexis/"); return; }
       var seg = (path.split("/")[1] || "").toLowerCase();
       var lang = T[seg] && seg !== "en" ? seg : "en";
       var t = T[lang], root = document.documentElement;
