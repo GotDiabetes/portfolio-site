@@ -18,8 +18,11 @@
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (s) {
         if (!s || !s.next) return;
-        var when = new Intl.DateTimeFormat("en", { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" })
-          .format(new Date(s.next)).replace(/:00(?=\s?[AP]M)/, "");
+        var at = new Date(s.next), opts = { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" };
+        /* The calendar opens ten days ahead: from six days out a weekday
+           alone could mean this week's, so say the date too. */
+        if (at - Date.now() > 6 * 864e5) { opts.month = "short"; opts.day = "numeric"; }
+        var when = new Intl.DateTimeFormat("en", opts).format(at).replace(/:00(?=\s?[AP]M)/, "");
         var text = "Next open lesson: " + when;
         if (s.week > 1) text += " · " + s.week + " open hours this week";
         else if (s.week === 1) text += " · 1 open hour this week";

@@ -112,10 +112,12 @@
     };
     var showNext = function (el, path) { get(path).then(function (s) {
       if (!s || !s.next) return;
-      var when;
-      try {
-        when = new Intl.DateTimeFormat(locale, { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" }).format(new Date(s.next));
-      } catch (e) { return; }
+      var when, at = new Date(s.next);
+      var opts = { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" };
+      /* The calendar opens ten days ahead, so "Tue 9 AM" could be the
+         Tuesday after this one. From six days out, say the date too. */
+      if (at - Date.now() > 6 * 864e5) { opts.month = "short"; opts.day = "numeric"; }
+      try { when = new Intl.DateTimeFormat(locale, opts).format(at); } catch (e) { return; }
       var text = fill(W.nextOpen, { when: when.replace(/:00(?=\s?[AP]M|\s?[ap]m)/, "") });
       if (s.week > 1) text += " · " + fill(W.openHours, { n: num(s.week) });
       else if (s.week === 1) text += " · " + W.openHour;
