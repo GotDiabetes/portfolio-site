@@ -98,6 +98,8 @@
 .live-line[hidden] { display: none; }
 .live-line::before { content: ""; flex: 0 0 auto; width: 8px; height: 8px; border-radius: 50%; background: #d9ef3f; }
 .hero-note + .live-line { margin-top: .75rem; }
+.next-alexis { margin-block: .1rem .35rem; margin-inline-start: calc(8px + .55rem); font-size: .875rem; }   /* under the line's words, past its dot */
+.next-alexis[hidden] { display: none; }
 
 /* --- Tip of the week. */
 .tip-week { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.25rem); }

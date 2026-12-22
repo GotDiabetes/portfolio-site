@@ -34,6 +34,8 @@ export default {
     themeLight: "라이트 모드로 바꾸기",
     // the live lines under the hero's Book button (features.js)
     nextOpen: "다음 빈 시간: {when}",
+
+    nextOpenAlexis: "Alexis의 다음 빈 시간: {when}",
     openHours: "이번 주 빈 시간 {n}시간",
     openHour: "이번 주 빈 시간 1시간",
     courtDry: "오늘 코트는 맑고 {hi}°F예요.",

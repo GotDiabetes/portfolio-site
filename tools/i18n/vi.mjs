@@ -33,6 +33,8 @@ export default {
     themeLight: "Chuyển sang chế độ sáng",
     // the live lines under the hero's Book button (features.js)
     nextOpen: "Giờ trống gần nhất: {when}",
+
+    nextOpenAlexis: "Giờ trống gần nhất của Alexis: {when}",
     openHours: "{n} giờ trống trong tuần này",
     openHour: "1 giờ trống trong tuần này",
     courtDry: "Hôm nay sân khô ráo, {hi}°F.",

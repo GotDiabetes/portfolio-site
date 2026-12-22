@@ -34,6 +34,8 @@ export default {
     themeLight: "切換到淺色模式",
     // the live lines under the hero's Book button (features.js)
     nextOpen: "最近的空檔：{when}",
+
+    nextOpenAlexis: "Alexis 最近的空檔：{when}",
     openHours: "本週還有 {n} 個空閒小時",
     openHour: "本週還有 1 個空閒小時",
     courtDry: "今天球場乾燥，最高 {hi}°F。",

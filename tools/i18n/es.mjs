@@ -33,6 +33,8 @@ export default {
     themeLight: "Cambiar a modo claro",
     // the live lines under the hero's Book button (features.js)
     nextOpen: "Próxima hora libre: {when}",
+
+    nextOpenAlexis: "Próxima hora libre con Alexis: {when}",
     openHours: "{n} horas libres esta semana",
     openHour: "1 hora libre esta semana",
     courtDry: "Hoy la cancha está seca y a {hi}°F.",

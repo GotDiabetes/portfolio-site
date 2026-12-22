@@ -30,6 +30,7 @@
   if (/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) && /[?&]local\b/.test(location.search)) base = "http://localhost:8787";
   var W = {
     nextOpen: T.nextOpen || "Next open lesson: {when}",
+    nextOpenAlexis: T.nextOpenAlexis || "Next open lesson with Alexis: {when}",
     openHours: T.openHours || "{n} open hours this week",
     openHour: T.openHour || "1 open hour this week",
     courtDry: T.courtDry || "Dry and {hi}° at the court today.",
@@ -107,24 +108,33 @@
     /* Counts and temperatures in the page's own digits (Persian writes ۳۵,
        not 35), like the times beside them. */
     var num = function (n) { try { return new Intl.NumberFormat(locale).format(n); } catch (e) { return String(n); } };
+    var asked = {};                    // each feed is asked once, however many lines read it
     var get = function (path) {
-      return fetch(base + path, { headers: { "Accept": "application/json" } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      return asked[path] = asked[path] || fetch(base + path, { headers: { "Accept": "application/json" } }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
     };
-    var showNext = function (el, path) { get(path).then(function (s) {
-      if (!s || !s.next) return;
+    var showNext = function (el, path, words) { return get(path).then(function (s) {
+      if (!s || !s.next) return s;
       var when, at = new Date(s.next);
       var opts = { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" };
       /* The calendar opens ten days ahead, so "Tue 9 AM" could be the
          Tuesday after this one. From six days out, say the date too. */
       if (at - Date.now() > 6 * 864e5) { opts.month = "short"; opts.day = "numeric"; }
-      try { when = new Intl.DateTimeFormat(locale, opts).format(at); } catch (e) { return; }
-      var text = fill(W.nextOpen, { when: when.replace(/:00(?=\s?[AP]M|\s?[ap]m)/, "") });
+      try { when = new Intl.DateTimeFormat(locale, opts).format(at); } catch (e) { return s; }
+      var text = fill(words || W.nextOpen, { when: when.replace(/:00(?=\s?[AP]M|\s?[ap]m)/, "") });
       if (s.week > 1) text += " · " + fill(W.openHours, { n: num(s.week) });
       else if (s.week === 1) text += " · " + W.openHour;
       el.textContent = text;
       el.hidden = false;
+      return s;
     }); };
-    if (nextEl) showNext(nextEl, "/slots");
+    /* When Isaac's calendar answers and has nothing open, the hero says when
+       Alexis is free instead, with a link to her lessons: his Book button
+       would only open an empty calendar. */
+    if (nextEl) showNext(nextEl, "/slots").then(function (s) {
+      var link = document.getElementById("nextAlexis");
+      if (!link || !s || s.next) return;
+      showNext(nextEl, "/slots/alexis", W.nextOpenAlexis).then(function () { link.hidden = nextEl.hidden; });
+    });
     Array.prototype.forEach.call(nextOthers, function (el) { showNext(el, el.getAttribute("data-next-open")); });
     var courtP = get("/court");
     window.leeCourt = courtP;          // more.js reads the sun from the same answer
