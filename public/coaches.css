@@ -230,6 +230,7 @@ html.js:not(.reveal-on) .coach-intro-photo.fade-img picture { animation: revealF
 .hero-note + .live-line, .coach-actions + .live-line, .coach-intro .actions + .live-line { margin-top: .75rem; }
 /* On a phone the line wraps: the dot stays beside its first row. */
 .live-line[data-next-open]::before { align-self: flex-start; margin-top: calc(.825em - 4px); }
+.live-line.is-none::before { background: var(--line); }   /* the ball's yellow is for an open time */
 
 /* The header with six links: Spanish has the longest labels, and with
    "Equipo" added the row ran about 27px past its padding at every desktop

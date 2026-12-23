@@ -3,8 +3,10 @@
    this week", read from the coach's own Cal.com calendar through the Worker
    (/slots is Isaac's, /slots/alexis is Alexis's), the way the front page's
    hero says Isaac's (features.js). Each [data-next-open] names its feed.
-   With no script, no Worker or no open time in the next nine days, the
-   line stays hidden. These pages are in English only, so the words are too.
+   With no script or no Worker the line stays hidden. With nothing open in
+   the next ten days it says its data-none, where it has one (the cards on
+   /coaches/, whose Book button would open an empty calendar), and else
+   stays hidden too. These pages are in English only, so the words are too.
    ========================================================================== */
 (function () {
   "use strict";
@@ -17,6 +19,11 @@
     fetch(base + el.getAttribute("data-next-open"), { headers: { "Accept": "application/json" } })
       .then(function (r) { return r.ok ? r.json() : null; })
       .then(function (s) {
+        if (s && s.next === null && el.hasAttribute("data-none")) {
+          el.textContent = el.getAttribute("data-none");
+          el.classList.add("is-none");
+          el.hidden = false;
+        }
         if (!s || !s.next) return;
         var at = new Date(s.next), opts = { weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Los_Angeles" };
         /* The calendar opens ten days ahead: from six days out a weekday
