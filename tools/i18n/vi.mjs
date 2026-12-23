@@ -35,6 +35,7 @@ export default {
     nextOpen: "Giờ trống gần nhất: {when}",
 
     nextOpenAlexis: "Giờ trống gần nhất của Alexis: {when}",
+    noneOpen: "Trong 10 ngày tới tôi không còn giờ trống cho buổi học 1-1.",
     openHours: "{n} giờ trống trong tuần này",
     openHour: "1 giờ trống trong tuần này",
     courtDry: "Hôm nay sân khô ráo, {hi}°F.",

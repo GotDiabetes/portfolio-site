@@ -100,6 +100,10 @@
 .hero-note + .live-line { margin-top: .75rem; }
 .next-alexis { margin-block: .1rem .35rem; margin-inline-start: calc(8px + .55rem); font-size: .875rem; }   /* under the line's words, past its dot */
 .next-alexis[hidden] { display: none; }
+/* The same news in the lessons section's opening line, and in the chat. */
+.section-sub.is-full { color: var(--text); }
+.section-sub.is-full a { text-decoration: underline; text-underline-offset: 4px; }
+.ask-msg .ask-full { margin-top: .6rem; }
 
 /* --- Tip of the week. */
 .tip-week { padding-block: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.25rem); }

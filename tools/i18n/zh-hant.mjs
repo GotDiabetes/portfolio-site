@@ -36,6 +36,7 @@ export default {
     nextOpen: "最近的空檔：{when}",
 
     nextOpenAlexis: "Alexis 最近的空檔：{when}",
+    noneOpen: "未來 10 天我的私人課沒有空檔。",
     openHours: "本週還有 {n} 個空閒小時",
     openHour: "本週還有 1 個空閒小時",
     courtDry: "今天球場乾燥，最高 {hi}°F。",

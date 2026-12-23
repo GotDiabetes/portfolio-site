@@ -151,6 +151,18 @@
       });
       wrap.appendChild(see);
       result.appendChild(wrap);
+      /* Nothing open on Isaac's calendar: say so beside the Book button,
+         with the way to Alexis's lessons (window.leeFull, features.js). */
+      if (window.leeFull && clone.hasAttribute("data-cal-link")) window.leeFull.then(function (full) {
+        if (!full || !result.contains(wrap)) return;
+        result.insertBefore(note(full.text), wrap);
+        if (!full.link) return;
+        var a = document.createElement("a");
+        a.href = full.link.getAttribute("href");
+        a.className = "link-btn";
+        a.textContent = full.link.textContent;
+        wrap.appendChild(a);
+      });
     }
 
     /* The card's label ("Your match") is drawn by CSS from this attribute,

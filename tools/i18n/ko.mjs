@@ -36,6 +36,7 @@ export default {
     nextOpen: "다음 빈 시간: {when}",
 
     nextOpenAlexis: "Alexis의 다음 빈 시간: {when}",
+    noneOpen: "앞으로 10일간 개인 레슨 빈 시간이 없어요.",
     openHours: "이번 주 빈 시간 {n}시간",
     openHour: "이번 주 빈 시간 1시간",
     courtDry: "오늘 코트는 맑고 {hi}°F예요.",

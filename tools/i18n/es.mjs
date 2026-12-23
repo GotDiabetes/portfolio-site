@@ -35,6 +35,7 @@ export default {
     nextOpen: "Próxima hora libre: {when}",
 
     nextOpenAlexis: "Próxima hora libre con Alexis: {when}",
+    noneOpen: "No tengo clases particulares libres en los próximos 10 días.",
     openHours: "{n} horas libres esta semana",
     openHour: "1 hora libre esta semana",
     courtDry: "Hoy la cancha está seca y a {hi}°F.",

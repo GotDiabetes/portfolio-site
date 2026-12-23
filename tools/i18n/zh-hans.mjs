@@ -36,6 +36,7 @@ export default {
     nextOpen: "最近的空档：{when}",
 
     nextOpenAlexis: "Alexis 最近的空档：{when}",
+    noneOpen: "未来 10 天我的私教课没有空档。",
     openHours: "本周还有 {n} 个空闲小时",
     openHour: "本周还有 1 个空闲小时",
     courtDry: "今天球场干燥，最高 {hi}°F。",

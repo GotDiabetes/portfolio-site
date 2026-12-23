@@ -35,6 +35,7 @@ export default {
     nextOpen: "次の空き：{when}",
 
     nextOpenAlexis: "Alexis の次の空き：{when}",
+    noneOpen: "今後10日間、個人レッスンの空きはありません。",
     openHours: "今週の空きは{n}時間",
     openHour: "今週の空きは1時間",
     courtDry: "今日のコートは晴れ、最高{hi}°Fです。",

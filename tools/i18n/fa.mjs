@@ -39,6 +39,7 @@ export default {
     nextOpen: "نزدیک‌ترین وقت خالی: {when}",
 
     nextOpenAlexis: "نزدیک‌ترین وقت خالی Alexis: {when}",
+    noneOpen: "در ۱۰ روز آینده وقت خالی برای کلاس خصوصی ندارم.",
     openHours: "{n} ساعت خالی در این هفته",
     openHour: "۱ ساعت خالی در این هفته",
     courtDry: "امروز زمین خشک است و دما به {hi}°F می‌رسد.",

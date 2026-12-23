@@ -9,7 +9,9 @@
         /slots (the next open private lesson on the calendar and how many
         hours are open in the next seven days) and /court (the Irvine
         forecast: dry and warm, rain today, or rain coming). Each line
-        stays hidden unless it has something true to say.
+        stays hidden unless it has something true to say. When /slots has
+        no opening, the hero and the lessons section say when Alexis is
+        free instead, and window.leeFull tells the chat and the matcher.
      4. The intro video in About, shown once its data-video names a file.
 
    Words come from window.I18N on the translated pages; the English is
@@ -31,6 +33,7 @@
   var W = {
     nextOpen: T.nextOpen || "Next open lesson: {when}",
     nextOpenAlexis: T.nextOpenAlexis || "Next open lesson with Alexis: {when}",
+    noneOpen: T.noneOpen || "I have no private lessons open in the next 10 days.",
     openHours: T.openHours || "{n} open hours this week",
     openHour: T.openHour || "1 open hour this week",
     courtDry: T.courtDry || "Dry and {hi}° at the court today.",
@@ -121,19 +124,39 @@
       if (at - Date.now() > 6 * 864e5) { opts.month = "short"; opts.day = "numeric"; }
       try { when = new Intl.DateTimeFormat(locale, opts).format(at); } catch (e) { return s; }
       var text = fill(words || W.nextOpen, { when: when.replace(/:00(?=\s?[AP]M|\s?[ap]m)/, "") });
+      var said = text;                 // without the count, for the shorter line in the lessons section
       if (s.week > 1) text += " · " + fill(W.openHours, { n: num(s.week) });
       else if (s.week === 1) text += " · " + W.openHour;
       el.textContent = text;
       el.hidden = false;
-      return s;
+      return { next: s.next, said: said, text: text };
     }); };
-    /* When Isaac's calendar answers and has nothing open, the hero says when
-       Alexis is free instead, with a link to her lessons: his Book button
-       would only open an empty calendar. */
-    if (nextEl) showNext(nextEl, "/slots").then(function (s) {
-      var link = document.getElementById("nextAlexis");
-      if (!link || !s || s.next) return;
-      showNext(nextEl, "/slots/alexis", W.nextOpenAlexis).then(function () { link.hidden = nextEl.hidden; });
+    /* When Isaac's calendar answers and has nothing open, his Book buttons
+       would only open an empty calendar. The hero says when Alexis is free
+       instead, with a link to her lessons; the lessons section says both
+       in its opening line, for a visitor who came straight to the cards
+       (in place of that line, so the cards don't move under a finger); and
+       window.leeFull hands the words to the chat and the matcher, for the
+       Book buttons they give. It is null while Isaac has an opening. */
+    if (nextEl) window.leeFull = showNext(nextEl, "/slots").then(function (s) {
+      var link = document.getElementById("nextAlexis"), sub = document.getElementById("lessonsSub");
+      if (!link || !s || s.next !== null) return null;
+      return showNext(nextEl, "/slots/alexis", W.nextOpenAlexis).then(function (hers) {
+        var free = !!(hers && hers.said);
+        link.hidden = !free;
+        if (sub) {
+          sub.style.minHeight = sub.offsetHeight + "px";
+          sub.textContent = W.noneOpen + " ";
+          sub.classList.add("is-full");
+          if (free) {
+            var a = document.createElement("a");
+            a.href = link.getAttribute("href");
+            a.textContent = hers.said;
+            sub.appendChild(a);
+          }
+        }
+        return { text: W.noneOpen + (free ? " " + hers.text + "." : ""), link: free ? link : null };
+      });
     });
     Array.prototype.forEach.call(nextOthers, function (el) { showNext(el, el.getAttribute("data-next-open")); });
     var courtP = get("/court");

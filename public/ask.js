@@ -65,6 +65,7 @@
   var asked = {};          // questions already asked, so chips don't repeat them
   var busy = false;
   var latest = 0;          // numbers each message, so only the newest offers chips
+  var fullSaid = false;    // the note that Isaac has nothing open, said once
 
   root.hidden = false;
 
@@ -290,10 +291,33 @@
     var typed = animate ? typeOut(body, paras) : Promise.resolve(fill(body, paras));
     return typed.then(function () {
       var row = actionRow(actions);
-      if (row) { row.classList.add("ask-arrive"); msg.appendChild(row); }
+      if (row) { row.classList.add("ask-arrive"); msg.appendChild(row); sayFull(msg, row, who); }
       /* A visitor who asks while the greeting is still typing has moved
          on; its suggestions would land under their question. */
       if (who === "isaac" && seq === latest) chipsFor(next, next === SUGGESTIONS ? 4 : 3);
+      scrollToAnswer(msg, who);
+    });
+  }
+
+  /* A Book button while Isaac's calendar has nothing open would only lead
+     to an empty calendar. The first one says so, with the way to Alexis's
+     lessons beside it (window.leeFull, from features.js). */
+  function sayFull(msg, row, who) {
+    if (fullSaid || !window.leeFull || !row.querySelector("[data-cal-link]")) return;
+    window.leeFull.then(function (full) {
+      if (!full || fullSaid) return;
+      fullSaid = true;
+      var p = document.createElement("p");
+      p.className = "ask-full ask-arrive";
+      p.textContent = full.text;
+      msg.insertBefore(p, row);
+      if (full.link && !row.querySelector('a[href^="/coaches/alexis/"]')) {
+        var a = document.createElement("a");
+        a.href = full.link.getAttribute("href");
+        a.className = "btn btn-sm btn-quiet";
+        a.textContent = full.link.textContent;
+        row.appendChild(a);
+      }
       scrollToAnswer(msg, who);
     });
   }
